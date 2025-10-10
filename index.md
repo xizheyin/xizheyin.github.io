@@ -60,6 +60,11 @@ The open source project I am contributing to including:
 - **[FRIES: Fuzzing Rust Library Interactions via Efficient Ecosystem-Guided Target Generation.](https://dl.acm.org/doi/abs/10.1145/3650212.3680348)**  
   **Xizhe Yin**, Yang Feng, Qingkai Shi, Zixi Liu, Hongwang Liu, and Baowen Xu.  
   The ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2024, **<font color='red'>CCF-A</font>**) 
+- **[An Empirical Study of Rust-Specific Bugs in the rustc Compiler.](https://arxiv.org/abs/2503.23985)**  
+  Zixi Liu, Yang Feng, Yunbo Ni, Shaohua Li , **Xizhe Yin**, Qingkai Shi, Baowen Xu, Zhendong Su.  
+  Proceedings of the ACM international conference on Object oriented programming systems languages and applications(OOPSLA 2025, **<font color='red'>CCF-A</font>**)
+
+
 <br>
 
 ## Teaching Experience
