@@ -16,7 +16,7 @@
   project: unicode-segmentation
   issue_url: https://github.com/unicode-rs/unicode-segmentation/issues/121
   finding: A grapheme cursor could panic while locating the next character boundary.
-  case_count: 5
+  bug_count: 5
   cases:
   - Cases 1–5 all concern the grapheme cursor’s next-boundary operation. Each example ends in a panic.
   outcome: Closed by the reporter.
@@ -30,7 +30,7 @@
   project: Ratatui
   issue_url: https://github.com/ratatui/ratatui/issues/258
   finding: Rectangle arithmetic could overflow at coordinate limits.
-  case_count: 14
+  bug_count: 14
   cases:
   - 'Cases 1–6 cover calculating the intersection of two rectangles.'
   - 'Cases 7–10 cover testing whether two rectangles intersect.'
@@ -41,7 +41,7 @@
   project: hifitime
   issue_url: https://github.com/nyx-space/hifitime/issues/244
   finding: Fuzzing found failures in time arithmetic, indexing, and text handling.
-  case_count: 15
+  bug_count: 15
   cases:
   - 'Five out-of-bounds errors (cases 1–4 and 15).'
   - 'Three string-encoding errors (cases 5–7).'
@@ -53,7 +53,7 @@
   project: hifitime
   issue_url: https://github.com/nyx-space/hifitime/issues/246
   finding: A second round of fuzzing found additional failures in the time library.
-  case_count: 15
+  bug_count: 15
   cases:
   - 'Thirteen indexing failures (cases 16–28).'
   - 'Subtraction overflow (case 29).'
@@ -64,7 +64,7 @@
   project: xi-editor
   issue_url: https://github.com/xi-editor/xi-editor/issues/1347
   finding: Fuzz testing found panics in the editor core.
-  case_count: 20
+  bug_count: 20
   cases:
   - 'Eighteen arithmetic overflows (cases 1, 3–8, and 10–20).'
   - 'An invalid slice range (case 2).'
@@ -74,7 +74,7 @@
   project: tui-rs
   issue_url: https://github.com/fdehau/tui-rs/issues/710
   finding: Boundary values in terminal layout calculations produced overflow panics.
-  case_count: 15
+  bug_count: 15
   cases:
   - One buffer-merge case (case 1).
   - Four rectangle-union cases (cases 2–5).
@@ -85,9 +85,7 @@
   project: console
   issue_url: https://github.com/console-rs/console/issues/178
   finding: Terminal library panics found during fuzz testing.
-  case_count: null
-  cases:
-  - The issue describes several terminal-library crashes. The linked archive is unavailable, so the exact count and individual cases could not be recovered.
+  bug_count_label: Several reported bugs
   outcome: Open report
 - date: '2024-09-12'
   project: Mega

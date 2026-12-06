@@ -15,18 +15,11 @@ description: Published RustSec advisories from the Reaper project and a chronolo
 {% endfor %}
 {% assign reports = site.data.bug_reports | sort: 'date' %}
 {% assign reported_bugs = 0 %}
-{% assign counted_cases = 0 %}
-{% assign unknown_counts = 0 %}
-{% for report in reports %}
-  {% if report.bug_count %}
-    {% assign reported_bugs = reported_bugs | plus: report.bug_count %}
-  {% elsif report.case_count %}
-    {% assign counted_cases = counted_cases | plus: report.case_count %}
-  {% else %}
-    {% assign unknown_counts = unknown_counts | plus: 1 %}
-  {% endif %}
+{% assign numbered_reports = reports | where_exp: 'report', 'report.bug_count != nil' %}
+{% for report in numbered_reports %}
+  {% assign reported_bugs = reported_bugs | plus: report.bug_count %}
 {% endfor %}
-This archive lists **{{ advisory_bugs | plus: reported_bugs }} bugs** across published advisories and individual reports. I reconstructed this archive from GitHub issues, RustSec advisories, and my research notes in December 2026. Some repositories, attachments, and discussions may have moved or disappeared. The entries cover the reports I could still trace.
+This archive documents **{% if numbered_reports.size < reports.size %}at least {% endif %}{{ advisory_bugs | plus: reported_bugs }} reported bugs** across published advisories and GitHub issues. I reconstructed this archive from GitHub issues, RustSec advisories, and my research notes in December 2026. Some repositories, attachments, and discussions may have moved or disappeared. The entries cover the reports I could still trace.
 
 [Published advisories](#published-advisories) · [Bug reports without a published advisory](#other-bug-reports)
 
@@ -54,7 +47,7 @@ RustSec published **{{ advisories.size }} advisories covering {{ advisory_bugs }
 ## Bug reports without a published advisory
 {: #other-bug-reports}
 
-Across **{{ reports.size }} issues** I opened, the records describe **{{ reported_bugs }} individually reported bugs**. The fuzzing reports also enumerate **{{ counted_cases }} failure cases**. Several cases can share the same underlying bug. {% if unknown_counts > 0 %}The exact case count is unavailable for {{ unknown_counts }} {% if unknown_counts == 1 %}further issue{% else %}further issues{% endif %}.{% endif %}
+I reported **{% if numbered_reports.size < reports.size %}at least {% endif %}{{ reported_bugs }} bugs** across these **{{ reports.size }} issues**. Each entry uses the number of bugs listed in the original issue.
 
 {% assign years = reports | group_by_exp: 'report', 'report.date | slice: 0, 4' %}
 <p class="archive-years">Browse by year {% for year in years %}<a href="#reports-{{ year.name }}">{{ year.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
@@ -67,7 +60,7 @@ Across **{{ reports.size }} issues** I opened, the records describe **{{ reporte
       <strong><a href="{{ report.issue_url }}">{{ report.project | escape }} #{{ report.issue_url | split: '/' | last }}</a></strong>
       <time class="report-date" datetime="{{ report.date }}">{{ report.date | date: "%d %b %Y" }}</time>
     </div>
-    <p>{% if report.bug_count %}<strong>{{ report.bug_count }} reported {% if report.bug_count == 1 %}bug{% else %}bugs{% endif %}</strong>{% elsif report.case_count %}<strong>{{ report.case_count }} reported cases</strong>{% else %}<strong>Several cases (exact count unknown)</strong>{% endif %} · {{ report.finding | escape }}</p>
+    <p><strong>{% if report.bug_count %}{{ report.bug_count }} reported {% if report.bug_count == 1 %}bug{% else %}bugs{% endif %}{% else %}{{ report.bug_count_label | escape }}{% endif %}</strong> · {{ report.finding | escape }}</p>
     {% if report.cases %}
     <details class="report-cases">
       <summary>Breakdown</summary>
