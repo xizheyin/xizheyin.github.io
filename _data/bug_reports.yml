@@ -2,32 +2,35 @@
 - date: '2023-05-18'
   project: rust-url
   issue_url: https://github.com/servo/rust-url/issues/838
+  bug_count: 1
   finding: Joining a URL could panic when processing file paths.
   outcome: 'Fixed in PR #839'
   outcome_url: https://github.com/servo/rust-url/pull/839
 - date: '2023-05-18'
   project: tui-rs
   issue_url: https://github.com/fdehau/tui-rs/issues/705
+  bug_count: 1
   finding: An overflow in rectangle intersection could crash the terminal interface.
   outcome: The maintainer directed testing to the actively maintained fork, Ratatui.
 - date: '2023-05-25'
   project: unicode-segmentation
   issue_url: https://github.com/unicode-rs/unicode-segmentation/issues/121
   finding: A grapheme cursor could panic while locating the next character boundary.
-  scope: 5 reported cases
+  case_count: 5
   cases:
   - Cases 1–5 all concern the grapheme cursor’s next-boundary operation. Each example ends in a panic.
   outcome: Closed by the reporter.
 - date: '2023-06-12'
   project: rust-url
   issue_url: https://github.com/servo/rust-url/issues/841
+  bug_count: 1
   finding: A URL parser assertion failed during fuzz testing.
   outcome: Open report
 - date: '2023-06-12'
   project: Ratatui
   issue_url: https://github.com/ratatui/ratatui/issues/258
   finding: Rectangle arithmetic could overflow at coordinate limits.
-  scope: 14 reported cases
+  case_count: 14
   cases:
   - 'Cases 1–6 cover calculating the intersection of two rectangles.'
   - 'Cases 7–10 cover testing whether two rectangles intersect.'
@@ -38,7 +41,7 @@
   project: hifitime
   issue_url: https://github.com/nyx-space/hifitime/issues/244
   finding: Fuzzing found failures in time arithmetic, indexing, and text handling.
-  scope: 15 reported cases
+  case_count: 15
   cases:
   - 'Five out-of-bounds errors (cases 1–4 and 15).'
   - 'Three string-encoding errors (cases 5–7).'
@@ -50,7 +53,7 @@
   project: hifitime
   issue_url: https://github.com/nyx-space/hifitime/issues/246
   finding: A second round of fuzzing found additional failures in the time library.
-  scope: 15 additional cases
+  case_count: 15
   cases:
   - 'Thirteen indexing failures (cases 16–28).'
   - 'Subtraction overflow (case 29).'
@@ -61,7 +64,7 @@
   project: xi-editor
   issue_url: https://github.com/xi-editor/xi-editor/issues/1347
   finding: Fuzz testing found panics in the editor core.
-  scope: 20 reported cases
+  case_count: 20
   cases:
   - 'Eighteen arithmetic overflows (cases 1, 3–8, and 10–20).'
   - 'An invalid slice range (case 2).'
@@ -71,7 +74,7 @@
   project: tui-rs
   issue_url: https://github.com/fdehau/tui-rs/issues/710
   finding: Boundary values in terminal layout calculations produced overflow panics.
-  scope: 15 reported cases
+  case_count: 15
   cases:
   - One buffer-merge case (case 1).
   - Four rectangle-union cases (cases 2–5).
@@ -82,20 +85,21 @@
   project: console
   issue_url: https://github.com/console-rs/console/issues/178
   finding: Terminal library panics found during fuzz testing.
-  scope: Several reported cases
+  case_count: null
   cases:
   - The issue describes several terminal-library crashes. The linked archive is unavailable, so the exact count and individual cases could not be recovered.
   outcome: Open report
 - date: '2024-09-12'
   project: Mega
   issue_url: https://github.com/gitmono-dev/mega/issues/595
+  bug_count: 1
   finding: Memory usage kept growing during repository import.
   outcome: Also observed by another contributor
 - date: '2026-01-17'
   project: alloc-from-pool
   issue_url: https://github.com/iliabylich/alloc-from-pool/issues/1
   finding: Memory could remain accessible after the pool released it.
-  scope: 2 findings
+  bug_count: 2
   cases:
   - A pointer could outlive its pool allocation.
   - Reusing released storage could lead to a use-after-free.
@@ -103,18 +107,20 @@
 - date: '2026-01-18'
   project: crt0stack
   issue_url: https://github.com/enarx/crt0stack/issues/14
+  bug_count: 1
   finding: Index bounds in stack handling.
   outcome: Open report
 - date: '2026-01-18'
   project: frunk_utils
   issue_url: https://github.com/davidspies/frunk_utils/issues/5
+  bug_count: 1
   finding: A value may be freed twice.
   outcome: Open report
 - date: '2026-01-18'
   project: iTree
   issue_url: https://github.com/iShape-Rust/iTree/issues/2
   finding: The API exposed an operation whose safety depended on the caller.
-  scope: 2 findings
+  bug_count: 2
   cases:
   - Out-of-bounds lookup through the read-only index accessor.
   - Out-of-bounds lookup through the mutable index accessor.
@@ -122,18 +128,20 @@
 - date: '2026-01-19'
   project: MultiversX
   issue_url: https://github.com/multiversx/mx-sdk-rs/issues/2270
+  bug_count: 1
   finding: A shared-reference API in the chain VM could expose an invalid reference.
   outcome: API removed in 0.65.0
 - date: '2026-01-19'
   project: pen
   issue_url: https://github.com/pen-lang/pen/issues/2708
+  bug_count: 1
   finding: The foreign-function interface could read through a dangling pointer.
   outcome: Open report
 - date: '2026-01-19'
   project: pool
   issue_url: https://github.com/carllerche/pool/issues/12
   finding: Pool operations could access memory in ways the borrow rules forbid.
-  scope: 2 reported cases
+  bug_count: 2
   cases:
   - A write through a checked-out pool entry violated borrowing rules.
   - A follow-up reported an invalid access during mutable iteration over pool entries.
@@ -141,27 +149,32 @@
 - date: '2026-01-19'
   project: rust-blas
   issue_url: https://github.com/mikkyang/rust-blas/issues/27
+  bug_count: 1
   finding: Bounds checking in the Rust bindings.
   outcome: Open report
 - date: '2026-01-20'
   project: semilattice-database
   issue_url: https://github.com/OdenShirataki/semilattice-database/issues/1
+  bug_count: 1
   finding: Index bounds in the database library.
   outcome: Open report
 - date: '2026-01-20'
   project: substreams-rs
   issue_url: https://github.com/streamingfast/substreams-rs/issues/29
+  bug_count: 1
   finding: Out-of-bounds access in the Rust library.
   outcome: Open report
 - date: '2026-01-20'
   project: trk-io
   issue_url: https://github.com/imeka/trk-io/issues/24
+  bug_count: 1
   finding: Array indexing could access memory outside its bounds.
   outcome: 'Fixed in PR #25'
   outcome_url: https://github.com/imeka/trk-io/pull/25
 - date: '2026-01-20'
   project: ach
   issue_url: https://github.com/rise0chen/ach/issues/1
+  bug_count: 1
   finding: A one-shot container could drop a stored value twice.
   outcome: Fixed in commit 175753a
   outcome_url: https://github.com/rise0chen/ach/commit/175753a3c3aa6094096d301043515a1df7551ef1
@@ -169,7 +182,7 @@
   project: alt-std
   issue_url: https://github.com/eloraiby/alt-std/issues/2
   finding: The report covers the ownership and validity of pointers.
-  scope: 2 findings
+  bug_count: 2
   cases:
   - A value could be freed twice.
   - A separate operation could use a null pointer.
@@ -177,80 +190,94 @@
 - date: '2026-01-21'
   project: canal
   issue_url: https://github.com/crhino/canal/issues/1
+  bug_count: 1
   finding: A possible memory leak.
   outcome: Open report
 - date: '2026-01-21'
   project: doubly
   issue_url: https://github.com/marchelzo/doubly/issues/3
+  bug_count: 1
   finding: A list could yield overlapping mutable references to an element.
   outcome: Open report
 - date: '2026-01-21'
   project: hassium-core
   issue_url: https://github.com/rustsec/advisory-db/issues/2598
+  bug_count: 1
   finding: Memory alignment.
   outcome: Open report
 - date: '2026-01-22'
   project: infisearch
   issue_url: https://github.com/ang-zeyu/infisearch/issues/13
+  bug_count: 1
   finding: Index bounds in the search library.
   outcome: Open report
 - date: '2026-01-22'
   project: npsd
   issue_url: https://github.com/vmolsa/npsd/issues/2
+  bug_count: 1
   finding: Memory alignment.
   outcome: Open report
 - date: '2026-01-22'
   project: pe-sign
   issue_url: https://github.com/0xlane/pe-sign/issues/6
+  bug_count: 1
   finding: Memory alignment.
   outcome: Open report
 - date: '2026-01-22'
   project: qcow2-rs
   issue_url: https://github.com/ublk-org/qcow2-rs/issues/9
+  bug_count: 1
   finding: A buffer conversion could take ownership of borrowed memory.
   outcome: Fixed in commit 57a11d4
   outcome_url: https://github.com/ublk-org/qcow2-rs/commit/57a11d4919178820d8cec4376807d63ffc200fd7
 - date: '2026-01-23'
   project: rcu-clean
   issue_url: https://github.com/droundy/rcu-clean/issues/6
+  bug_count: 1
   finding: Pointer validity.
   outcome: Open report
 - date: '2026-01-23'
   project: rebop
   issue_url: https://github.com/Armavica/rebop/issues/85
+  bug_count: 1
   finding: The reaction builder accepted invalid species indices.
   outcome: 'Fixed in PR #86'
   outcome_url: https://github.com/Armavica/rebop/pull/86
 - date: '2026-01-23'
   project: rs-collections
   issue_url: https://github.com/NeoCogi/rs-collections/issues/1
+  bug_count: 1
   finding: Releasing collection storage could free a value twice.
   outcome: Open report
 - date: '2026-01-23'
   project: binpack-rust
   issue_url: https://github.com/Disservin/binpack-rust/issues/17
+  bug_count: 1
   finding: Reported an out-of-bounds access.
   outcome: Maintainer confirmed
 - date: '2026-01-23'
   project: smart-contract-rs
   issue_url: https://github.com/perlin-network/smart-contract-rs/issues/12
+  bug_count: 1
   finding: Bounds checking.
   outcome: Open report
 - date: '2026-01-23'
   project: stack-rs
   issue_url: https://github.com/arcnmx/stack-rs/issues/6
+  bug_count: 1
   finding: Ownership after moving a value.
   outcome: Open report
 - date: '2026-01-25'
   project: checked-rs
   issue_url: https://github.com/hoodiecollin/checked-rs/issues/2
+  bug_count: 1
   finding: Pointer lifetime.
   outcome: Open report
 - date: '2026-01-25'
   project: arrowdb
   issue_url: https://github.com/zhuchuanjing/arrowdb/issues/1
   finding: Byte and vector conversions could violate borrowing or alignment requirements.
-  scope: 3 reported cases
+  bug_count: 3
   cases:
   - 'A reference violated the borrowing rules (case 1).'
   - 'Converting bytes to a vector could use the wrong alignment (case 2).'
@@ -259,15 +286,18 @@
 - date: '2026-01-25'
   project: cfixed-string
   issue_url: https://github.com/emoon/cfixed-string/issues/1
+  bug_count: 1
   finding: A fixed-length string could read uninitialized memory.
   outcome: Fixed in 1.1.0
 - date: '2026-01-25'
   project: dynamic-list
   issue_url: https://github.com/ferranSanchezLlado/dynamic-list/issues/1
+  bug_count: 1
   finding: Memory alignment in list operations.
   outcome: Open report
 - date: '2026-01-25'
   project: ivy
   issue_url: https://github.com/ten3roberts/ivy/issues/12
+  bug_count: 1
   finding: An image buffer could be released by a different allocator from the one that created it.
   outcome: Open report

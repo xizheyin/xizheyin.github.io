@@ -1,11 +1,11 @@
-package,advisory,issue_date,scope,finding,issue_url,advisory_pr,issue_by
-accessor,RUSTSEC-2026-0127,2025-03-12,1 finding,An integer overflow could make an array mapping shorter than intended.,https://github.com/toku-sa-n/accessor/issues/49,2865,yaokunzhang
-dahl-salso,RUSTSEC-2026-0129,2025-09-21,1 finding,Inconsistent dimensions could cause an out-of-bounds read. Fixed in 0.6.8.,https://github.com/dbdahl/rust-dahl-salso/issues/1,2864,yaokunzhang
-bitchomp,RUSTSEC-2026-0131,2025-09-30,1 finding,Extracting an owned value could free its memory twice.,https://github.com/KingPEPSALT/bitchomp/issues/5,2856,yaokunzhang
-rustdx,RUSTSEC-2026-0123,2025-10-02,1 finding across 3 readers,Three byte-reading functions shared a missing bounds check. Fixed in 0.4.4.,https://github.com/zjp-CN/rustdx/issues/38,2862,yaokunzhang
-scaly,RUSTSEC-2026-0080,2026-01-19,4 findings,Array lookup and string-length decoding could each read out of bounds. Appending a character could write through an invalid pointer. Converting to a C string could write past the buffer.,https://github.com/rustsec/advisory-db/issues/2594,2759,xizheyin
-auto_vec,RUSTSEC-2026-0133,2026-01-21,2 findings,The read-only iterator and the mutable iterator could each compute an invalid pointer.,https://github.com/lluvz/AutoVec/issues/1,2860,xizheyin
-dyn-future,RUSTSEC-2026-0079,2026-01-21,1 finding,Dropping an asynchronous task could create a dangling reference.,https://github.com/rustsec/advisory-db/issues/2595,2760,xizheyin
-emap,RUSTSEC-2026-0128,2026-01-21,1 finding,The key iterator could release a value still owned by the map.,https://github.com/yegor256/emap/issues/168,2855,xizheyin
-metacall,RUSTSEC-2026-0139,2026-01-22,2 findings,The Rust bindings could dereference a null pointer during cleanup. A separate ownership error could free the same value twice.,https://github.com/metacall/core/issues/618,2857,xizheyin
-caja,RUSTSEC-2026-0130,2026-01-25,2 findings,Read-only indexing could read past the container. Mutable indexing could write past it. Fixed in 0.3.0.,https://github.com/EmanuelGCC/Caja/issues/1,2858,xizheyin
+package,advisory,issue_date,bug_count,finding,issue_url,advisory_pr,issue_by
+accessor,RUSTSEC-2026-0127,2025-03-12,1,An integer overflow could make an array mapping shorter than intended.,https://github.com/toku-sa-n/accessor/issues/49,2865,yaokunzhang
+dahl-salso,RUSTSEC-2026-0129,2025-09-21,1,Inconsistent dimensions could cause an out-of-bounds read. Fixed in 0.6.8.,https://github.com/dbdahl/rust-dahl-salso/issues/1,2864,yaokunzhang
+bitchomp,RUSTSEC-2026-0131,2025-09-30,1,Extracting an owned value could free its memory twice.,https://github.com/KingPEPSALT/bitchomp/issues/5,2856,yaokunzhang
+rustdx,RUSTSEC-2026-0123,2025-10-02,1,Three byte-reading functions shared a missing bounds check. Fixed in 0.4.4.,https://github.com/zjp-CN/rustdx/issues/38,2862,yaokunzhang
+scaly,RUSTSEC-2026-0080,2026-01-19,4,Array lookup and string-length decoding could each read out of bounds. Appending a character could write through an invalid pointer. Converting to a C string could write past the buffer.,https://github.com/rustsec/advisory-db/issues/2594,2759,xizheyin
+auto_vec,RUSTSEC-2026-0133,2026-01-21,2,The read-only iterator and the mutable iterator could each compute an invalid pointer.,https://github.com/lluvz/AutoVec/issues/1,2860,xizheyin
+dyn-future,RUSTSEC-2026-0079,2026-01-21,1,Dropping an asynchronous task could create a dangling reference.,https://github.com/rustsec/advisory-db/issues/2595,2760,xizheyin
+emap,RUSTSEC-2026-0128,2026-01-21,1,The key iterator could release a value still owned by the map.,https://github.com/yegor256/emap/issues/168,2855,xizheyin
+metacall,RUSTSEC-2026-0139,2026-01-22,2,The Rust bindings could dereference a null pointer during cleanup. A separate ownership error could free the same value twice.,https://github.com/metacall/core/issues/618,2857,xizheyin
+caja,RUSTSEC-2026-0130,2026-01-25,2,Read-only indexing could read past the container. Mutable indexing could write past it. Fixed in 0.3.0.,https://github.com/EmanuelGCC/Caja/issues/1,2858,xizheyin
