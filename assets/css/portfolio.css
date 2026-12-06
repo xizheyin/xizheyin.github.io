@@ -77,3 +77,14 @@ body.page {
   .page .advisory-links { display: flex; flex-wrap: wrap; gap: 0 .35rem; }
   .page .advisory-links br { display: none; }
 }
+
+.page .report-date, .page .report-outcome { color: #53645d; font: .83rem/1.5 system-ui, sans-serif; }
+.page .report-table .report-date { display: block; white-space: nowrap; }
+.page .report-list { margin: 0; padding: 0; list-style: none; }
+.page .report-list > li { list-style: none; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+.page .report-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .75rem; }
+.page .report-list p { margin: .15rem 0; }
+.page .report-cases { margin: .25rem 0; }
+.page .report-cases summary { display: list-item; list-style: disclosure-closed inside; cursor: pointer; color: var(--accent); }
+.page .report-cases[open] summary { list-style-type: disclosure-open; }
+.page .report-cases ul { margin: .3rem 0 .5rem; padding-left: 1.5rem; }

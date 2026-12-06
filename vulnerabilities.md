@@ -2,55 +2,64 @@
 layout: page
 title: Vulnerabilities & bug reports
 permalink: /vulnerabilities/
-description: RustSec advisories from the Reaper project and Xizhe Yin’s public bug reports for Rust libraries, rustc, and rustdoc.
+description: Published RustSec advisories from the Reaper project and a chronological archive of my reports on memory safety, crashes, and resource leaks.
 ---
 
 # Vulnerabilities & bug reports
 
-{% assign advisories = site.data.research_advisories %}
-{% assign personal_advisories = advisories | where: 'issue_by', 'xizheyin' %}
-{% assign reports = site.data.bug_reports %}
-{% assign responses = reports | where: 'group', 'response' %}
-{% assign open_reports = reports | where: 'group', 'open' %}
-I study memory safety in Rust libraries and test tools such as the compiler and its documentation generator. This page links to **{{ personal_advisories.size | plus: reports.size }} public issues I opened**, including the original reports for **{{ personal_advisories.size }}** of the advisories below.
+I reconstructed this archive from GitHub issues, RustSec advisories, and my research notes in December 2026. Some repositories, attachments, and discussions may have moved or disappeared. The entries cover the reports I could still trace.
 
-[Published advisories](#published-advisories) · [Fixes and responses](#fixes-and-responses) · [Open reports](#open-reports)
+[Published advisories](#published-advisories) · [Bug reports without a published advisory](#other-bug-reports)
 
 ## Published advisories
 
-RustSec published **{{ advisories.size }} advisories** for findings from our Reaper research. As of **6 December 2026**, the records carry RustSec identifiers and list no associated CVE numbers. A single advisory can cover several bugs, as in the case of scaly. [OSV record for scaly](https://osv.dev/vulnerability/RUSTSEC-2026-0080)
+{% assign advisories = site.data.research_advisories %}
+{% assign personal = advisories | where: 'issue_by', 'xizheyin' %}
+RustSec published **{{ advisories.size }} advisories** from our Reaper research. I opened the original issue for **{{ personal.size }}** of them. Each entry links the issue, the published advisory, and the pull request (PR) that added it to RustSec. As of 7 December 2026, the records list no associated CVE numbers.
 
 <table class="report-table">
-  <thead><tr><th scope="col">Rust package</th><th scope="col">Finding</th><th scope="col">Public record</th></tr></thead>
+  <thead><tr><th scope="col">Package &amp; report date</th><th scope="col">Findings</th><th scope="col">Public record</th></tr></thead>
   <tbody>
-  {% for row in advisories %}
-    <tr><th scope="row">{{ row.package | escape }}</th><td>{{ row.finding | escape }}</td><td class="advisory-links"><a href="https://rustsec.org/advisories/{{ row.advisory }}.html">{{ row.advisory }}</a><br><a href="{{ row.issue_url }}">Issue</a> · <a href="https://github.com/rustsec/advisory-db/pull/{{ row.advisory_pr }}">Advisory PR</a></td></tr>
-  {% endfor %}
+    {% for row in advisories %}
+    <tr>
+      <th scope="row">{{ row.package | escape }}<time class="report-date" datetime="{{ row.issue_date }}">{{ row.issue_date | date: "%d %b %Y" }}</time></th>
+      <td><strong>{{ row.scope | escape }}</strong><br>{{ row.finding | escape }}</td>
+      <td class="advisory-links">
+        <a href="https://rustsec.org/advisories/{{ row.advisory }}.html">{{ row.advisory }}</a><br>
+        <a href="{{ row.issue_url }}">{% if row.issue_by == 'xizheyin' %}My issue{% else %}Original issue{% endif %} #{{ row.issue_url | split: '/' | last }}</a> ·
+        <a href="https://github.com/rustsec/advisory-db/pull/{{ row.advisory_pr }}">Advisory PR #{{ row.advisory_pr }}</a>
+      </td>
+    </tr>
+    {% endfor %}
   </tbody>
 </table>
 
-## Fixes and responses
+## Bug reports without a published advisory
+{: #other-bug-reports}
 
-For these **{{ responses.size }} reports**, the issue discussion records what happened next. In rustc, rustdoc, and the Rust compiler’s C backend, I also contributed the fixes.
+{% assign reports = site.data.bug_reports | sort: 'date' %}
+I opened these **{{ reports.size }} issues** about memory safety, crashes, or resource leaks. I could find no published advisory for these reports. Some fuzzing reports group several failing tests in one issue. The case counts follow the original reports, and several cases can share a cause.
 
-<table class="report-table">
-  <thead><tr><th scope="col">Issue</th><th scope="col">What I reported</th><th scope="col">Outcome</th></tr></thead>
-  <tbody>
-  {% for row in responses %}
-    <tr><th scope="row"><a href="{{ row.issue_url }}">{{ row.project | escape }} #{{ row.number }}</a></th><td>{{ row.finding | escape }}</td><td>{% if row.outcome_url and row.outcome_url != empty %}<a href="{{ row.outcome_url }}">{{ row.outcome | escape }}</a>{% else %}{{ row.outcome | escape }}{% endif %}</td></tr>
+{% assign years = reports | group_by_exp: 'report', 'report.date | slice: 0, 4' %}
+<p class="archive-years">Browse by year {% for year in years %}<a href="#reports-{{ year.name }}">{{ year.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+{% for year in years %}
+<h3 id="reports-{{ year.name }}">{{ year.name }}</h3>
+<ul class="report-list">
+  {% for report in year.items %}
+  <li>
+    <div class="report-heading">
+      <strong><a href="{{ report.issue_url }}">{{ report.project | escape }} #{{ report.issue_url | split: '/' | last }}</a></strong>
+      <time class="report-date" datetime="{{ report.date }}">{{ report.date | date: "%d %b %Y" }}</time>
+    </div>
+    <p>{{ report.finding | escape }}</p>
+    {% if report.cases %}
+    <details class="report-cases">
+      <summary>{{ report.scope | escape }}</summary>
+      <ul>{% for item in report.cases %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+    <div class="report-outcome">{% if report.outcome_url %}<a href="{{ report.outcome_url }}">{{ report.outcome | escape }}</a>{% else %}{{ report.outcome | escape }}{% endif %}</div>
+  </li>
   {% endfor %}
-  </tbody>
-</table>
-
-## Open reports
-
-These **{{ open_reports.size }} issues** were open on **6 December 2026**. Each entry describes the concern I raised. The linked discussion tracks its current status.
-
-<table class="report-table">
-  <thead><tr><th scope="col">Issue</th><th scope="col">What I reported</th></tr></thead>
-  <tbody>
-  {% for row in open_reports %}
-    <tr><th scope="row"><a href="{{ row.issue_url }}">{{ row.project | escape }} #{{ row.number }}</a></th><td>{{ row.finding | escape }}</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
+</ul>
+{% endfor %}
