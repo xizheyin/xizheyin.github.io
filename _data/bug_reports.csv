@@ -1,0 +1,44 @@
+group,project,finding,issue_url,number,outcome,outcome_url
+response,ach,A one-shot container could drop a stored value twice.,https://github.com/rise0chen/ach/issues/1,1,Fixed in commit 175753a,https://github.com/rise0chen/ach/commit/175753a3c3aa6094096d301043515a1df7551ef1
+response,binpack-rust,Reported an out-of-bounds access.,https://github.com/Disservin/binpack-rust/issues/17,17,Maintainer confirmed,
+response,cfixed-string,A fixed-length string could read uninitialized memory.,https://github.com/emoon/cfixed-string/issues/1,1,Fixed in 1.1.0,
+response,hifitime,A second round of fuzz testing found additional failures in time operations.,https://github.com/nyx-space/hifitime/issues/246,246,Closed after parser fixes,https://github.com/nyx-space/hifitime/pull/324
+response,hifitime,"Fuzz testing found arithmetic, indexing and parsing failures.",https://github.com/nyx-space/hifitime/issues/244,244,Multiple fixes linked in the issue,
+response,iTree,The API exposed an operation whose safety depended on the caller.,https://github.com/iShape-Rust/iTree/issues/2,2,Maintainer marked the API unsafe,
+response,Mega,Memory usage kept growing during repository import.,https://github.com/gitmono-dev/mega/issues/595,595,Also observed by another contributor,
+response,MultiversX,A shared-reference API in the chain VM could expose an invalid reference.,https://github.com/multiversx/mx-sdk-rs/issues/2270,2270,API removed in 0.65.0,
+response,qcow2-rs,A buffer conversion could take ownership of borrowed memory.,https://github.com/ublk-org/qcow2-rs/issues/9,9,Fixed in commit 57a11d4,https://github.com/ublk-org/qcow2-rs/commit/57a11d4919178820d8cec4376807d63ffc200fd7
+response,Ratatui,Rectangle arithmetic could overflow at coordinate limits.,https://github.com/ratatui/ratatui/issues/258,258,Fixed in PR #543,https://github.com/ratatui/ratatui/pull/543
+response,rebop,The reaction builder accepted invalid species indices.,https://github.com/Armavica/rebop/issues/85,85,Fixed in PR #86,https://github.com/Armavica/rebop/pull/86
+response,rust-url,Joining a URL could panic when processing file paths.,https://github.com/servo/rust-url/issues/838,838,Fixed in PR #839,https://github.com/servo/rust-url/pull/839
+response,rustc,The stable compiler listed unstable options in its help for print requests.,https://github.com/rust-lang/rust/issues/138698,138698,Fixed in my PR #139850,https://github.com/rust-lang/rust/pull/139850
+response,rustc_codegen_c,The test runner could mishandle auxiliary test files.,https://github.com/rust-lang/rustc_codegen_c/issues/10,10,Fixed in my PR #11,https://github.com/rust-lang/rustc_codegen_c/pull/11
+response,rustdoc,An inlined item could disappear from generated documentation.,https://github.com/rust-lang/rust/issues/162605,162605,Fixed in my PR #164033,https://github.com/rust-lang/rust/pull/164033
+response,trk-io,Array indexing could access memory outside its bounds.,https://github.com/imeka/trk-io/issues/24,24,Fixed in PR #25,https://github.com/imeka/trk-io/pull/25
+open,alloc-from-pool,Allocation lifetime and ownership.,https://github.com/iliabylich/alloc-from-pool/issues/1,1,,
+open,alt-std,Ownership and null-pointer handling.,https://github.com/eloraiby/alt-std/issues/2,2,,
+open,arrowdb,Memory alignment.,https://github.com/zhuchuanjing/arrowdb/issues/1,1,,
+open,canal,A possible memory leak.,https://github.com/crhino/canal/issues/1,1,,
+open,checked-rs,Pointer lifetime.,https://github.com/hoodiecollin/checked-rs/issues/2,2,,
+open,console,Terminal library panics found during fuzz testing.,https://github.com/console-rs/console/issues/178,178,,
+open,crt0stack,Index bounds in stack handling.,https://github.com/enarx/crt0stack/issues/14,14,,
+open,doubly,Memory safety in list operations.,https://github.com/marchelzo/doubly/issues/3,3,,
+open,dynamic-list,Memory alignment in list operations.,https://github.com/ferranSanchezLlado/dynamic-list/issues/1,1,,
+open,frunk_utils,A value may be freed twice.,https://github.com/davidspies/frunk_utils/issues/5,5,,
+open,hassium-core,Memory alignment.,https://github.com/rustsec/advisory-db/issues/2598,2598,,
+open,infisearch,Index bounds in the search library.,https://github.com/ang-zeyu/infisearch/issues/13,13,,
+open,ivy,Memory safety in the library.,https://github.com/ten3roberts/ivy/issues/12,12,,
+open,npsd,Memory alignment.,https://github.com/vmolsa/npsd/issues/2,2,,
+open,pe-sign,Memory alignment.,https://github.com/0xlane/pe-sign/issues/6,6,,
+open,pen,Memory safety in the foreign-function interface.,https://github.com/pen-lang/pen/issues/2708,2708,,
+open,pool,Memory safety in pool operations.,https://github.com/carllerche/pool/issues/12,12,,
+open,rcu-clean,Pointer validity.,https://github.com/droundy/rcu-clean/issues/6,6,,
+open,rs-collections,Memory safety in collection operations.,https://github.com/NeoCogi/rs-collections/issues/1,1,,
+open,rust-blas,Bounds checking in the Rust bindings.,https://github.com/mikkyang/rust-blas/issues/27,27,,
+open,rust-url,A URL parser assertion failed during fuzz testing.,https://github.com/servo/rust-url/issues/841,841,,
+open,rustc,Compiler suggestions can point into an external dependency.,https://github.com/rust-lang/rust/issues/142403,142403,,
+open,rustdoc,Inconsistent documentation for re-exported items.,https://github.com/rust-lang/rust/issues/137979,137979,,
+open,semilattice-database,Index bounds in the database library.,https://github.com/OdenShirataki/semilattice-database/issues/1,1,,
+open,smart-contract-rs,Bounds checking.,https://github.com/perlin-network/smart-contract-rs/issues/12,12,,
+open,stack-rs,Ownership after moving a value.,https://github.com/arcnmx/stack-rs/issues/6,6,,
+open,substreams-rs,Out-of-bounds access in the Rust library.,https://github.com/streamingfast/substreams-rs/issues/29,29,,

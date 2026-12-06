@@ -7,7 +7,7 @@ description: Rust compiler contributions, projects, and a repository-by-reposito
 
 # Open source
 
-I work on the Rust compiler, the tools contributors use to maintain it, and the infrastructure for studying dependencies between Rust packages.
+I contribute to the Rust compiler and its developer tools. I also worked on RISC-V support for Buck2, Meta’s build system, and maintain a terminal coding agent written in Rust.
 
 ## Inside the Rust compiler
 
@@ -17,27 +17,26 @@ I work on the Rust compiler, the tools contributors use to maintain it, and the 
 
 **Helping maintainers review changes.** As a Rust Triage Team member, I also work on triagebot. One change links a contributor directly to the commit their branch fell behind. Another prevents the bot from sending the same reminder twice. [Team membership](https://github.com/rust-lang/team/pull/1933) · [triagebot #2009](https://github.com/rust-lang/triagebot/pull/2009) · [triagebot #2148](https://github.com/rust-lang/triagebot/pull/2148)
 
-## Projects
+## Personal project
 
-**ReachSec.** I built a tool that helps a Rust developer check whether their program can actually call the function named in a dependency alert. The cargo-audit maintainers list ReachSec as a related experimental tool. [Repository](https://github.com/xizheyin/reachsec) · [RustSec documentation change](https://github.com/rustsec/rustsec/pull/1583)
+**DeepSeek Harness in Rust** · {{ site.data.repository_stars['xizheyin/deepseek-harness-rs'] }} stars. I built a terminal coding agent that reads project files, applies patches, and restores context when a developer resumes a session. [GitHub repository](https://github.com/xizheyin/deepseek-harness-rs)
 
-**Crates-Pro.** As a core contributor, I helped build a dependency graph covering about 160,000 crates and over a million package versions. I worked on the database and import pipeline during an on-site collaboration at Huawei's Beijing research institute, then built an OpenAPI service for querying the platform. [Data pipeline #41](https://github.com/crates-pro/crates-pro/pull/41) · [OpenAPI service #132](https://github.com/crates-pro/crates-pro/pull/132)
-
-**DeepSeek Harness in Rust.** My terminal coding agent can read a project, apply patches, and preserve context when a developer resumes a long session. [Repository](https://github.com/xizheyin/deepseek-harness-rs)
-
-## Pull request archive
+## Pull requests by repository
 
 {% assign prs = site.data.pull_requests %}
 {% assign repos = prs | group_by: 'repository' | sort: 'size' | reverse %}
 {% assign merged = prs | where: 'status', 'Merged' %}
-As of **6 December 2026**, GitHub lists **{{ prs.size }} public pull requests** I authored across **{{ repos.size }} repositories**, including **{{ merged.size }} merged**. Select a repository to see individual changes. [Live GitHub history](https://github.com/pulls?q=is%3Apr+author%3Axizheyin)
+I opened **{{ prs.size }} pull requests** across the **{{ repos.size }} upstream repositories** listed here. Maintainers merged **{{ merged.size }}**. Counts and repository stars are from **6 December 2026**.
 
 {% for repo in repos %}
 <details class="pr-group">
-  <summary><strong>{{ repo.name | escape }}</strong> <span>{{ repo.size }} PRs · {{ repo.items | where: 'status', 'Merged' | size }} merged</span></summary>
+  <summary><strong>{{ repo.name | escape }}</strong> <span>{{ repo.size }} {% if repo.size == 1 %}PR{% else %}PRs{% endif %} · {{ repo.items | where: 'status', 'Merged' | size }} merged · {{ site.data.repository_stars[repo.name] }} stars</span></summary>
+  {% if repo.name == 'meta/buck2' %}
+  <p>Meta closed eight of my PRs when the changes landed. Each links to its commit below. The maintainers closed #947 after integrating the dependency updates separately.</p>
+  {% endif %}
   <ul>
     {% for pr in repo.items %}
-    <li><a href="https://github.com/{{ repo.name }}/pull/{{ pr.number }}">#{{ pr.number }} {{ pr.title | escape }}</a> <small>{{ pr.status }}</small></li>
+    <li><a href="https://github.com/{{ repo.name }}/pull/{{ pr.number }}">#{{ pr.number }} {{ pr.title | escape }}</a> <small>{{ pr.status }}{% if pr.outcome_url and pr.outcome_url != empty %} · <a href="{{ pr.outcome_url }}">{% if pr.status == 'Merged' %}Commit{% else %}Maintainer’s explanation{% endif %}</a>{% endif %}</small></li>
     {% endfor %}
   </ul>
 </details>
