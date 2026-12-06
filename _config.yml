@@ -1,14 +1,15 @@
-title: Xizhe's Personal Website
+title: Xizhe Yin
 # tagline: Here is personal website of Hanlin Cai. Powered by Jekyll, based on the Minimal Mistakes theme.
 # description: Two roads diverged in woods, I took the one less traveled by.
 #Comment out url when working locally to resolve base urls correctly
-url: https://xizheyin.github.io/
+url: https://xizheyin.github.io
 
 # Owner/author information
 owner:
   name: Xizhe Yin
   avatar: yxz.jpg
   email: xizheyin@smail.nju.edu.cn
+  bio: Ph.D. student at Nanjing University. Rust compiler contributor and researcher in software security and analysis.
   # Social networking links are used in author-bio sidebar. Update and remove as you like.
   # twitter: xxx
   # facebook: caihanlin2002
@@ -31,14 +32,16 @@ owner:
 # Links to include in top navigation
 # For external links add external: true
 links:
-  - title: About Me
+  - title: About
     url: /
+  - title: Open Source
+    url: /open-source/
+  - title: Vulnerabilities
+    url: /vulnerabilities/
+  - title: Publications
+    url: /publications/
   - title: Blog
     url: /blog/
-  # - title: Resume
-  #   url: /file/CV-HanlinCAI.pdf
-  # - title: Publications
-  #   url: /publications/
   # - title: Awards
   #   url: /awards/
   # - title: Fundings
@@ -49,7 +52,7 @@ links:
   #   url: /blogs/
 
 # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-timezone: China/Beijing
+timezone: Asia/Shanghai
 future: true
 highlighter: rouge
 # markdown: kramdown
@@ -81,7 +84,7 @@ disqus:
   shortname: lancecai
 
 include: [".htaccess"]
-exclude: ["lib", "config.rb", "Capfile", "config", "log", "Rakefile", "Rakefile.rb", "tmp", "less", "minimal-mistakes.sublime-project", "minimal-mistakes.sublime-workspace"]
+exclude: ["lib", "config.rb", "Capfile", "config", "log", "Rakefile", "Rakefile.rb", "tmp", "less", "minimal-mistakes.sublime-project", "minimal-mistakes.sublime-workspace", "awards.md", "fundings.md", "hobbies.md", "blogs.md", "file/*.md", "file/*Hanlin*", "file/蔡汉霖简历.pdf", "file/proposal-2023.pdf", "mypaper", "README.md"]
 
 # Latest update in 2023/08/28 by Hanlin Cai.
 

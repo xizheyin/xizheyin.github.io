@@ -1,0 +1,212 @@
+repository,number,title,status
+Cindyxin228/cross_pro_cg,1,Refactor into async and make log print to both stdout and file,Merged
+crates-pro/.github,1,Add README,Merged
+crates-pro/crates-pro,202,refactor analysis mod to abstract more reusable functions and leave fixme,Merged
+crates-pro/crates-pro,170,perf(database): add indices for query,Merged
+crates-pro/crates-pro,169,chore: add doc for clippy before submitting,Merged
+crates-pro/crates-pro,165,enhance: improve performance and clean code,Merged
+crates-pro/crates-pro,161,chore: remove lib tugraph for cleaning dockerfile,Merged
+crates-pro/crates-pro,151,"Revert ""Fix deployment script, add sensleak-worker target, use 2024 edition""",Merged
+crates-pro/crates-pro,140,Rename crates-pro-infra.png,Merged
+crates-pro/crates-pro,139,"Add infra.md and infra_zh.md, fix typo",Merged
+crates-pro/crates-pro,138,refactor infra.md and intra_zh.md,Closed
+crates-pro/crates-pro,137,Add CONTRIBUTION.md,Merged
+crates-pro/crates-pro,132,feat: add support for OpenAPI server,Merged
+crates-pro/crates-pro,131,feat: add support for OpenAPI server,Closed
+crates-pro/crates-pro,130,feat: add crates.io data import,Merged
+crates-pro/crates-pro,129,feat(service): implement graceful shutdown for docker environment and so on,Merged
+crates-pro/crates-pro,72,"Add upload_crate, and update tests",Merged
+crates-pro/crates-pro,70,Change data transfer from PG to http api.,Merged
+crates-pro/crates-pro,69,Continue while parsing tree_id,Merged
+crates-pro/crates-pro,66,Fix bug #65,Merged
+crates-pro/crates-pro,64,"Fix log for Debugging, fix Kafka rebalancing, fix memory exhaustion",Merged
+crates-pro/crates-pro,61,Add plugin system,Merged
+crates-pro/crates-pro,60,Add chinese doc,Merged
+crates-pro/crates-pro,58,add dependencies_list for data transporter,Merged
+crates-pro/crates-pro,57,"Write data into pg successfully, add flags to .env for controlling. ",Merged
+crates-pro/crates-pro,56,Add data reader that read data from tugraph,Merged
+crates-pro/crates-pro,55,Add Module data_transporter.,Merged
+crates-pro/crates-pro,54,"Setup Kafka connection, rename KafkaHandler, and add some warnings.",Merged
+crates-pro/crates-pro,53,"Delete crates_sync, modify consumer, and complete async controller logic",Merged
+crates-pro/crates-pro,48,change doc,Merged
+crates-pro/crates-pro,45,Memorize program and version to handle reduplications in importing,Merged
+crates-pro/crates-pro,43,Fix bugs in repo_import,Merged
+crates-pro/crates-pro,41,Change importing process into Asynchronous,Merged
+crates-pro/crates-pro,40,"Fix .env for kafka, add doc for reset kafka offset",Merged
+crates-pro/crates-pro,38,Replace importing process from pg to MQ.,Merged
+crates-pro/crates-pro,37,"Refactor crates_sync, separate different controller",Merged
+crates-pro/crates-pro,36,"Introduce plugins2, and add some tests.",Merged
+crates-pro/crates-pro,33,Modify the doc and tests for tugraph setup,Merged
+crates-pro/crates-pro,31,change tests,Merged
+crates-pro/crates-pro,30,"Fixed bugs, connected tugraph, added integration tests, initial testing successful.",Merged
+crates-pro/crates-pro,29,"fix bugs, finish tugraph data importing :)",Merged
+crates-pro/crates-pro,28,"fix bugs in git operation, testing for 5000 repos",Merged
+crates-pro/crates-pro,27,"fix bugs, and expand testing",Merged
+crates-pro/crates-pro,26,Add crate and version filters to filter out crates and versions missing in the corpus,Merged
+crates-pro/crates-pro,25,remove useless comments,Merged
+crates-pro/crates-pro,24,"write edge into file, update edge import config",Merged
+crates-pro/crates-pro,23,add support for edge in repo_import,Merged
+crates-pro/crates-pro,22,fix bugs in repo_import,Merged
+crates-pro/crates-pro,21,fix bugs in repo_import(parse dependencies) ,Merged
+crates-pro/crates-pro,20,"Fix dependency parsing bugs, and different toml formats need to be compatible.",Merged
+crates-pro/crates-pro,19,fix tugraph import file format issue,Merged
+crates-pro/crates-pro,17,fix bugs of repo_import,Merged
+crates-pro/crates-pro,16,"rename router->backend, tubackend->tudriver",Merged
+crates-pro/crates-pro,12,"Refactored crates-pro structure, added repo_import",Merged
+crates-pro/crates-pro,10,"Set up the environment, the database backend framework, the github actions.",Merged
+crates-pro/crates-pro,9,set up the framework,Closed
+crates-pro/crates-pro,7,re-add doc to database,Merged
+crates-pro/crates-pro,6,add database doc,Closed
+crates-pro/crates-pro,5,add doc to database,Closed
+fluid-cloudnative/fluid,1644,description 在transform_test.go添加了copyright信息,Merged
+get9/hyper-proxy,3,Update `webpki` from 0.21 to 0.22,Merged
+get9/hyper-proxy,2,Update dependencies to support riscv64,Closed
+meta/buck2,1020,Add support for riscv in buck2/app/,Closed
+meta/buck2,1009,Add further support for riscv in prelude and etc,Closed
+meta/buck2,1008,Add github action support for riscv buck release,Closed
+meta/buck2,947,Add support for compile buck2 at riscv64,Closed
+meta/buck2,904,doc: refactor isolation_dir,Closed
+meta/buck2,898,doc: refactor build_file.md,Closed
+meta/buck2,897,doc: add other genrule to Build Rule,Closed
+meta/buck2,894,Doc: Refactor build rule documentation for clearer clarify,Closed
+meta/buck2,887,Adjusting the documentation in key_concepts for clarity,Closed
+r2cn-dev/buck2-rust-third-party,9,Add crates where `cargo-buckal` can generate compilable BUCK,Merged
+r2cn-dev/buck2-rust-third-party,8,Add riscv supports,Merged
+rust-lang/rust,164424,diagnostic: skip wrong loops when explaining borrow errors,Merged
+rust-lang/rust,164033, rustdoc: check reexport chain if inline before hidden,Merged
+rust-lang/rust,161318,Doc: clarify how `Read::bytes` handling Interrupted errors,Merged
+rust-lang/rust,145987,std: remove misleading doc of UdpSocket::send_to/send,Closed
+rust-lang/rust,145707,Suppress suggest try wrap when found is unresolved infer,Open
+rust-lang/rust,145642,Do not use effective_visibilities query for Adt types of a local trait while proving a where-clause,Merged
+rust-lang/rust,145569,Supress suggest `let else` when no let in refutable bindings,Open
+rust-lang/rust,145378,Add `FnContext` in parser for diagnostic,Merged
+rust-lang/rust,145361,Suppress wrapper suggestion when expected and actual ty are the same adt and the variant is unresolved,Merged
+rust-lang/rust,145160,Change days-threshold to 28 in [behind-upstream],Merged
+rust-lang/rust,145158,use `splice` to optimize O(m*n) to O(m+n) in `StyledBuffer::prepend`,Closed
+rust-lang/rust,145152,Use `eq_ignore_ascii_case` to avoid heap alloc in `detect_confuse_type`,Merged
+rust-lang/rust,145143,"Improve ""rustdoc.md"" issue template",Closed
+rust-lang/rust,144884,Resynthesize `foo<bar>(` and `foo<bar>::` in `check_no_chained_comparison`,Closed
+rust-lang/rust,144691,Extend `is_case_difference` to handle digit-letter confusables,Merged
+rust-lang/rust,144686,Better print ScalarPair when it is tuple or slice,Closed
+rust-lang/rust,144638,"Refactor `expect.., found ..` into structured fluent error message",Closed
+rust-lang/rust,144585,Suggest only Span without source changes when source code is unavailable,Open
+rust-lang/rust,144439,Introduce ModernIdent type to unify macro 2.0 hygiene handling,Merged
+rust-lang/rust,144385,Optimize performance by inline in macro hygiene system,Merged
+rust-lang/rust,144268,Add method `find_ancestor_not_from_macro` and `find_ancestor_not_from_extern_macro` to supersede `find_oldest_ancestor_in_same_ctxt`,Merged
+rust-lang/rust,144266,Supress swapping lhs and rhs in equality suggestion in extern macro ,Merged
+rust-lang/rust,144239,Clean `rustc/parse/src/lexer` to improve maintainability,Merged
+rust-lang/rust,144103,Rename `emit_unless` to `emit_unless_delay`,Merged
+rust-lang/rust,144018,Suggest use `.get_mut` instead of `&mut` when overloaded index type not impl `IndexMut`,Closed
+rust-lang/rust,143905,Recover and suggest to use `;` to construct array type,Merged
+rust-lang/rust,143877,"`std::vec`: Add UB check for `set_len`, `from_raw_parts_in`, and etc.",Merged
+rust-lang/rust,143719,Emit warning when there is no space between `-o` and arg,Merged
+rust-lang/rust,143687,Emit warning when search path not found in `-L`,Closed
+rust-lang/rust,143574,Fix false positive of `unused_braces` with Mutex `lock().unwrap()` chains,Closed
+rust-lang/rust,143567,Point to correct argument in Func Call when Self type fails trait bound,Merged
+rust-lang/rust,143563,std: fix typo in `std::path`,Merged
+rust-lang/rust,143431,Use relative visibility when noting sealed trait to reduce false positive,Merged
+rust-lang/rust,143280,Remove duplicate error about raw underscore lifetime,Merged
+rust-lang/rust,143231,Suggest use another lifetime specifier instead of underscore lifetime,Merged
+rust-lang/rust,143185, Add lifetime-aware support for `Display` impl of `Ident`,Closed
+rust-lang/rust,143177,Remove false label when `self` resolve failure does not relate to macro,Merged
+rust-lang/rust,143130,doc(std): clarify `NonZero<T>` usage limitation in doc comment,Merged
+rust-lang/rust,143060,Only args in main diag are saved and restored without removing the newly added ones,Merged
+rust-lang/rust,143058,Add `arguments sharing and isolation` section in `diagnostic-struct` of rdg,Closed
+rust-lang/rust,142957,std: introduce path normalize methods at top of `std::path`,Merged
+rust-lang/rust,142724,Add runtime check to avoid overwrite arg in `Diag`,Merged
+rust-lang/rust,142631,Dont suggest remove semi inside macro expansion for redundant semi lint,Merged
+rust-lang/rust,142611,Do not suggest compatible variants inside macro,Merged
+rust-lang/rust,142569,Suggest clone in user-write-code instead of inside macro,Merged
+rust-lang/rust,142450,Add documentation on top of `rustc_middle/src/query/mod.rs`,Merged
+rust-lang/rust,142415,Add note when inherent impl for a alias type defined outside of the crate,Merged
+rust-lang/rust,142341,"Don't suggest converting `///` to `//` when expecting `,`",Merged
+rust-lang/rust,142189,Check definitions of arguments before suggest move expr out of loop,Closed
+rust-lang/rust,142158,Tracking the old name of renamed unstable library features,Merged
+rust-lang/rust,142082,Refactor `rustc_attr_data_structures` documentation,Merged
+rust-lang/rust,142058,Clean `rustc_attr_parsing/src/lib.rs` documentation,Merged
+rust-lang/rust,141946,std: refactor explanation of `NonNull`,Merged
+rust-lang/rust,141847,"Explain `TOCTOU` on the top of `std::fs`, and reference it in functions",Merged
+rust-lang/rust,141642,Note the version and PR of removed features when using it,Merged
+rust-lang/rust,141633,Suggest to bind `self.x` to `x` when field `x` may be in format string,Merged
+rust-lang/rust,141486,rustdoc book: add argument explanation for `html_playground_url`,Merged
+rust-lang/rust,141230,std: fix doctest and explain for `as_slices` and `as_mut_slices` in `VecDeque`,Merged
+rust-lang/rust,141215,std: clarify Clone trait documentation about duplication semantics,Merged
+rust-lang/rust,141213,"Suggest use ""{}"", self.x instead of {self.x} when resolve x as field of `self`",Merged
+rust-lang/rust,141112,std: note that `std::str::from_utf8*` functions are aliases to `<str>::from_utf8*` methods,Merged
+rust-lang/rust,141110,[std] fix the presentation of `split_off_mut` and `split_off` documentation,Merged
+rust-lang/rust,141071,Enable [behind-upstream] triagebot option for rust-lang/rust,Merged
+rust-lang/rust,141070,Do not emit help when shorthand from macro when suggest `?` or `expect`,Merged
+rust-lang/rust,141028,Lexer: check in `advance_token` to avoid regard spare `##` as `GardedStrPrefix`,Closed
+rust-lang/rust,140989,Suggest replace f with f: Box<f> when expr field is short hand,Merged
+rust-lang/rust,140801,Use span before macro expansion in lint for-loops-over-falibles,Merged
+rust-lang/rust,140791,std: explain prefer `TryInto` over `TryFrom` when specifying traits bounds on generic function,Merged
+rust-lang/rust,140787,Note expr being cast when encounter NonScalar cast error,Merged
+rust-lang/rust,140736,trait selection: check `&` before suggest remove deref,Merged
+rust-lang/rust,140671,Parser: Recover error from named params while parse_path,Merged
+rust-lang/rust,140286,Check if format argument is identifier to avoid error err-emit,Merged
+rust-lang/rust,140152,Unify the format of rustc cli flags,Merged
+rust-lang/rust,140147,Clean: rename `open_braces` to `open_delimiters` in lexer and move `make_unclosed_delims_error` into `diagnostics.rs`.,Merged
+rust-lang/rust,140077,Construct OutputType using macro and print [=FILENAME] help info,Merged
+rust-lang/rust,140062,std: mention `remove_dir_all` can emit `DirectoryNotEmpty` when concurrently written into,Merged
+rust-lang/rust,139850,Hide unstable print kinds within emit_unknown_print_request_help in stable channel,Merged
+rust-lang/rust,139782,Consistent with treating Ctor Call as Struct in liveness analysis,Merged
+rust-lang/rust,139518,Stabilize precise capture syntax in style guide,Merged
+rust-lang/rust,139509,clean: remove Deref<Target=RegionKind> impl for Region and use `.kind()`,Merged
+rust-lang/rust,139403,Suppress swapping equality suggestion in extern macro when check overloaded binop,Closed
+rust-lang/rust,139399,Suppress the clone_for_ref suggestion in extern macro,Closed
+rust-lang/rust,139316,Suppress suggestions while span is in external library,Closed
+rust-lang/rust,139307,std: Add performance warnings to HashMap::get_disjoint_mut,Merged
+rust-lang/rust,139200,Skip suggest impl or dyn when poly trait is not a real trait,Merged
+rust-lang/rust,139164,std: improve documentation for get_mut() methods regarding forgotten guards,Merged
+rust-lang/rust,139014,Improve suggest construct with literal syntax instead of calling,Merged
+rust-lang/rust,138976,Explain one-past-the-end pointer in std library,Merged
+rust-lang/rust,138962,Expect an array when expected and acutal types are both arrays during cast,Merged
+rust-lang/rust,138852,Identify non-function annotated by contract in macro expand,Closed
+rust-lang/rust,138790,Note potential but private items in show_candidates,Merged
+rust-lang/rust,138700,Suggest `-Whelp` when pass `--print lints` to rustc,Merged
+rust-lang/rust,138605,Clean up librustdoc::html::render to be better encapsulated,Merged
+rust-lang/rust,138603,Report line number of test when should_panic test failed,Merged
+rust-lang/rust,138554,Distinguish delim kind to decide whether to emit unexpected closing delimiter,Merged
+rust-lang/rust,138484,Use lit span when suggesting suffix lit cast,Merged
+rust-lang/rust,138460,Pass struct field HirId when check_expr_struct_fields,Merged
+rust-lang/rust,138341,std: Mention clone-on-write mutation in Arc<T>,Merged
+rust-lang/rust,138258,Skipping user args when PatKind::Error in Pat lower_variant_or_leaf,Closed
+rust-lang/rust,138219,Add try_type_param and param_at to avoid array out of bound,Closed
+rust-lang/rust,138139,Emit warning while outputs is not exe and prints linkage info,Merged
+rust-lang/rust,138042,Suggest struct or union to add generic that impls trait,Merged
+rust-lang/rust,137984,[rustdoc] Additional notes on reexport chain with #[doc(hidden)] ,Closed
+rust-lang/rust,137931,Add remark for missing `llvm-tools` component re. `rustc_private` linker failures related to not finding LLVM libraries,Merged
+rust-lang/rust,137614,Mention Drop requirements in `Pin::new_unchecked`,Merged
+rust-lang/rust,137585,Update documentation to consistently use 'm' in atomic synchronization example,Merged
+rust-lang/rust,137534,[rustdoc] hide item that is not marked as doc(inline) and whose src is doc(hidden),Merged
+rust-lang/rust,137059,fix: Alloc new errorcode E0803 for E0495,Merged
+rust-lang/rust,136826,Replace mem::zeroed with mem::MaybeUninit::uninit for large struct in Unix,Merged
+rust-lang/rust-forge,909,Explain where rdg changes should be submitted,Merged
+rust-lang/rust-forge,839,Add doc for triagebot [behind-upstream] handler,Merged
+rust-lang/rustc-dev-guide,2481,Explain where rdg changes should be submitted,Merged
+rust-lang/rustc-dev-guide,2480,Add `arguments sharing and isolation` section in `diagnostic-struct` of rdg,Merged
+rust-lang/rustc-dev-guide,2469,Refinement of Providers into Providers and ExternProviders,Merged
+rust-lang/rustc-dev-guide,2465,Adjust some doc for Query System,Merged
+rust-lang/rustc-dev-guide,2384,Add git command quick reference for git.md,Closed
+rust-lang/rustc-dev-guide,2352,Enable [behind-upstream] triagebot option,Merged
+rust-lang/rustc-dev-guide,2337,Remind to update dev branch while behind too many commits,Merged
+rust-lang/rustc-dev-guide,2268,Add issue link for explaining that why rustc_private linker fails,Merged
+rust-lang/rustc_codegen_c,12,feat: add basic support for function call,Merged
+rust-lang/rustc_codegen_c,11,Fix bug in auxiliary test case compilation in TestCommand,Merged
+rust-lang/rustc_codegen_c,8,y test: improve verbose output formatting,Merged
+rust-lang/team,1933,Add xizheyin to wg-triage,Merged
+rust-lang/triagebot,2148,Avoid emit [behind-upstream] more than once,Merged
+rust-lang/triagebot,2009,Add upstream merge base commit link for `[behind-upstream]`,Merged
+rust-lang/triagebot,1958,Pick reviewer who is not previous assignee when r? group,Merged
+rust-lang/triagebot,1957,Check if connection is valid while get client from poll,Closed
+rust-lang/triagebot,1956,Retry when failed in github diff,Closed
+rust-lang/triagebot,1942,Suggest update the branch when behind too many commits,Merged
+rustsec/advisory-db,2760,Add unsound advisory for dyn-future,Merged
+rustsec/advisory-db,2759,Add unsound advisory for scaly,Merged
+rustsec/rustsec,1583,Add reachsec as an experimental tool to complement cargo-audit,Merged
+taiki-e/cargo-llvm-cov,352,"provide for cargo afl, but it is not complete.",Closed
+xizheyin/buck2,1,Adjusting the documentation in key_concepts for clarity,Closed
+xizheyin/callgraph4rs,3,"Revert ""Refactor and add some features""",Merged
+xizheyin/callgraph4rs,2,Refactor and add some features,Merged
+xizheyin/callgraph4rs,1,"Update to new rustc version, and use TypingEnv::post_analysis instead",Closed
+ztw33/NJU-SE2021-autumn-Lab6,114,191220146-尹熙喆,Merged
