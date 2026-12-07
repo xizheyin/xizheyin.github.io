@@ -55,30 +55,9 @@ body.page {
 .page .research-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .8rem; margin-bottom: .25rem; }
 .page .research-meta { color: #53645d; font: .83rem/1.45 system-ui, -apple-system, sans-serif; }
 .page .research-overview p { margin: 0; font-size: .95rem; color: #2b3a3d; }
-.page .article-wrap ul.honor-list {
-  margin: .65rem 0 1rem;
-  padding-left: 1.35rem;
-  list-style: disc;
-}
-.page .article-wrap ul.honor-list > li {
-  list-style-type: disc;
-  margin: .5rem 0;
-  line-height: 1.62;
-}
-.page .article-wrap ul.honor-list > li.is-featured > strong {
-  color: #145046;
-}
-.page .honor-pill {
-  display: inline-block;
-  margin-right: .35rem;
-  padding: .08rem .48rem;
-  font: 700 .75rem/1.4 system-ui, -apple-system, sans-serif;
-  color: var(--accent);
-  background: #e6f0eb;
-  border: 1px solid #bdd2c7;
-  border-radius: 999px;
-  vertical-align: baseline;
-}
+.page .article-wrap ul { margin: .55rem 0 1rem; padding-left: 1.35rem; }
+.page .article-wrap ul > li { list-style-type: disc; margin: .42rem 0; }
+.page .article-wrap strong.honor-emphasis { color: var(--accent); }
 .page .article-wrap table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
 .page .article-wrap th, .page .article-wrap td { text-align: left; padding: .65rem; vertical-align: top; border-bottom: 1px solid var(--rule); }
 .page .article-wrap thead th { background: #eaf0eb; }
