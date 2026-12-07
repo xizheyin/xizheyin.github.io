@@ -11,7 +11,7 @@ Technical essays in Chinese on Generative Software Engineering, AI-assisted syst
 
 ## Series · 生成式软件工程与 AI Coding 实践
 
-一套将 **AI Coding 多维风险控制体系**、南京大学蒋炎岩（jyy）老师公开课[《生成式软件工程》（2026 秋）](https://jyywiki.cn/GSE/2026/)的核心脉络，与编译器、程序分析及 20 万行生产级系统重构实践融会贯通的六章专题连载：
+一套将 **AI Coding 多维风险控制体系**、南京大学蒋炎岩（jyy）老师公开课[《生成式软件工程》（2026 秋）](https://jyywiki.cn/GSE/2026/)的核心脉络，与编译器、程序分析及 20 万行生产级 Rust 低延迟系统开发实践融会贯通的六章专题连载：
 
 {% assign gse_series = site.posts | where: "series", "生成式软件工程与 AI Coding 实践" | sort: "series_order" %}
 <ol class="series-index-list">
