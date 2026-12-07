@@ -20,11 +20,11 @@ Currently, I build production quantitative low-latency trading systems in Rust a
 
 ## Honors and scholarships
 
-- <strong class="honor-emphasis">Xiaomi Special Scholarship (小米特等奖学金)</strong>, Nanjing University, 2024–2025 — **Top 10 university-wide**
-- <strong class="honor-emphasis">National Scholarship (国家奖学金)</strong>, Ministry of Education, 2022–2023 — **Ranked 3rd of 192**
-- **President's Special Scholarship for Ph.D. Students** (博士生校长特别奖学金), Nanjing University, 2023–2024
-- **Samsung Scholarship** (三星奖学金), Nanjing University, 2022–2023 — Ranked 1st of 192
-- **First-Class Doctoral Academic Scholarship** (博士生一等学业奖学金), Nanjing University, 2023–2026
+- <strong class="honor-emphasis">Xiaomi Special Scholarship (小米特等奖学金)</strong>, Nanjing University, 2024–2025 — **Only 10 recipients university-wide**; highest-tier Xiaomi scholarship across all faculties
+- <strong class="honor-emphasis">National Scholarship (国家奖学金)</strong>, Ministry of Education, 2022–2023 — **China's highest national student honor** (top ~0.2% nationwide; **ranked 3rd of 192**)
+- **President's Special Scholarship for Ph.D. Students** (博士生校长特别奖学金), Nanjing University, 2023–2024 — Selective university-wide presidential fellowship for top doctoral candidates
+- **Samsung Scholarship** (三星奖学金), Nanjing University, 2022–2023 — **Ranked 1st of 192**; selective university-wide corporate scholarship
+- **First-Class Doctoral Academic Scholarship** (博士生一等学业奖学金), Nanjing University, 2023–2026 (three consecutive years)
 - **Sun Zhongxiu Scholarship** (孙钟秀奖学金), Nanjing University, 2021–2022 — Top 10 of 192
 - **People's Scholarships** (人民奖学金), Nanjing University, 2019–2021
 
