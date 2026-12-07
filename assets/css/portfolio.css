@@ -55,30 +55,30 @@ body.page {
 .page .research-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .8rem; margin-bottom: .25rem; }
 .page .research-meta { color: #53645d; font: .83rem/1.45 system-ui, -apple-system, sans-serif; }
 .page .research-overview p { margin: 0; font-size: .95rem; color: #2b3a3d; }
-.page .honor-highlights {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: .9rem;
-  margin: .85rem 0 1.1rem;
+.page .article-wrap ul.honor-list {
+  margin: .65rem 0 1rem;
+  padding-left: 1.35rem;
+  list-style: disc;
 }
-.page .honor-card {
-  padding: .9rem 1.05rem;
-  background: #f0f5f1;
-  border: 1px solid #c5d6cc;
-  border-left: 4px solid var(--accent);
-  border-radius: 5px;
+.page .article-wrap ul.honor-list > li {
+  list-style-type: disc;
+  margin: .5rem 0;
+  line-height: 1.62;
 }
-.page .honor-badge {
-  display: block;
-  font: 700 .76rem/1.4 system-ui, -apple-system, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .04em;
+.page .article-wrap ul.honor-list > li.is-featured > strong {
+  color: #145046;
+}
+.page .honor-pill {
+  display: inline-block;
+  margin-right: .35rem;
+  padding: .08rem .48rem;
+  font: 700 .75rem/1.4 system-ui, -apple-system, sans-serif;
   color: var(--accent);
-  margin-bottom: .22rem;
+  background: #e6f0eb;
+  border: 1px solid #bdd2c7;
+  border-radius: 999px;
+  vertical-align: baseline;
 }
-.page .honor-card strong { display: block; font-size: 1.06rem; margin-bottom: .25rem; color: var(--ink); }
-.page .honor-card strong span { font-weight: 600; font-size: .92em; color: #3b524b; margin-left: .25rem; }
-.page .honor-card p { margin: 0; font-size: .88rem; line-height: 1.5; color: #394a4c; }
 .page .article-wrap table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
 .page .article-wrap th, .page .article-wrap td { text-align: left; padding: .65rem; vertical-align: top; border-bottom: 1px solid var(--rule); }
 .page .article-wrap thead th { background: #eaf0eb; }

@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/index.html
 title: Publications and research
-description: Publications and current research by Xizhe Yin in Rust static analysis, software security, and agent testing.
+description: Published papers and ongoing Rust soundness analysis research by Xizhe Yin.
 ---
 
 # Publications and research
@@ -25,30 +25,12 @@ The study analyzes 301 Rust-specific compiler issues reported from 2022 to 2024 
 
 [Preprint](https://arxiv.org/abs/2503.23985)
 
-## Current manuscripts and projects
+## Work under review
 
-### Reaper: Detecting Soundness Violations in Rust Safe Abstractions with Three-Domain Static Analysis
+### Reaper
 
-**First author** · OOPSLA 2026, revision.
+**First author** · Under review.
 
-Reaper uses flow-sensitive MIR abstract interpretation to analyze ownership, object validity, and memory layout in unsafe implementations of safe Rust APIs. Its ecosystem study reported 114 findings across 83 crates. The original evaluation snapshot recorded 45 maintainer or RustSec acknowledgements and 27 fixes.
+We built Reaper, a flow-sensitive static analyzer on `rustc` MIR that uses three-domain abstract interpretation to jointly track ownership, object validity, and memory layout inside `unsafe` implementations of safe Rust APIs, checking soundness obligations both within function bodies and across public safe boundaries. In a large-scale scan of Rust crates, Reaper uncovered 114 previously unknown soundness defects across 83 crates, with 45 acknowledged by maintainers or RustSec and 27 fixed.
 
 [Selected public RustSec records](/vulnerabilities/)
-
-### Static Detection of False Sharing in Rust and C++
-
-OOPSLA 2027, under review.
-
-This work statically analyzes memory layout, read/write behavior, and concurrency evidence to find false sharing without running the target program. In the current evaluation, it finds 20 of 20 known Rust cases and 22 of 26 known C++ cases.
-
-### SkillFuzz: Hypothesis-driven testing of real Agent Skills
-
-**First author** · Manuscript in progress.
-
-SkillFuzz derives testable assumptions from skill files and generates task variants that violate one assumption at a time. Paired runs with and without a skill, followed by execution-trace review, confirmed 48 defects across 18 skills.
-
-### Rust vulnerability propagation and function-level reachability
-
-**First author** · Empirical study.
-
-This study examines how RustSec advisories propagate through downstream dependencies, how long downstream repairs take, and whether vulnerable functions are reachable through cross-crate call paths. Its dataset includes 712 advisories and 138,869 downstream crates.

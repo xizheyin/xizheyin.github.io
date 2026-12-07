@@ -70,7 +70,7 @@ done
 当系统复杂到人类根本无法手工算出每一步的预期答案时，该如何构造强预言机？答案是**让两套独立实现互相找茬——差分测试（Differential Testing）**（[第 11 讲](https://jyywiki.cn/GSE/2026/lect11.md)）：
 
 - **处理器级差分验证**：在开源高性能 RISC-V 处理器“香山”的研发中，DiffTest 框架让硬件设计与参考模拟器（NEMU / Spike）在相同指令流下协同推进、逐拍比对寄存器状态。课堂分享的实战案例中，系统足足跑了 **4 亿个时钟周期**之后，自动比对器精准捕获到了 `mstatus` 控制状态寄存器的一处状态分歧——把原本无从查起的“操作系统跑飞了”，瞬间坍缩定位到了首次发生分歧的那一条指令！
-- **生产级 Rust 低延迟系统的逐事件回放对齐**：我们在使用 Rust 开发约 20 万行生产级高频交易系统时，之所以敢让 Coding Agents 在专用 Harness 内长程执行模块开发与优化，靠的正是同一套哲学——针对不同组件、历史交易日与品种组合，在确定性回放与影子验证环境中对行情解析、订单簿更新、特征计算与信号输出做**逐事件（Event-by-Event）严格对齐校验**。确定性回放基线本身就是最严密的动态规格书。
+- **生产级 Rust 量化低延迟系统的逐事件回放对齐**：我们在使用 Rust 开发生产级量化低延迟交易系统时，之所以敢让 Coding Agents 在专用 Harness 内长程执行模块开发与优化，靠的正是同一套哲学——针对不同组件、历史交易日与品种组合，在确定性回放与影子验证环境中对行情解析、订单簿更新、特征计算与信号输出做**逐事件（Event-by-Event）严格对齐校验**。确定性回放基线本身就是最严密的动态规格书。
 - **叠加覆盖与生态引导的模糊测试（Fuzzing）**：差分测试提供了判错标尺，而以 AFL 为代表的覆盖引导变异搜索则负责给输入探索提供“演化选择压力”（[第 11 讲](https://jyywiki.cn/GSE/2026/lect11.md)）。针对强类型库级交互随机拼装难以通过编译的痛点，我们在 [FRIES（ISSTA 2024）](/publications/) 中进一步从真实下游客户端的编译器 MIR 中挖掘 API 控制与数据依赖图来合成测试序列，在 20 个流行 Rust 库上找出了 84 个未知缺陷。**搜索反馈负责把程序逼进深水区，差分/断言预言机负责当场抓现行，最小化复现用例则沉淀为永久回归资产。**
 
 ---
@@ -131,4 +131,4 @@ done
 - C. A. R. Hoare, *An Axiomatic Basis for Computer Programming*, CACM, 1969.
 - Leslie Lamport, *Refinement in State-Based Formalisms* & *Specifying Systems (TLA+)*.
 - George C. Necula, Peter Lee, *Safe Kernel Extensions Without Run-Time Checking*, OSDI, 1996.
-- Xizhe Yin et al., *FRIES (ISSTA 2024)* & *Reaper: Detecting Soundness Violations in Rust Safe Abstractions* ([研究主页](/publications/)).
+- Xizhe Yin et al., *FRIES: Fuzzing Rust Library Interactions via Efficient Ecosystem-Guided Target Generation*, ISSTA 2024 ([研究主页](/publications/)).

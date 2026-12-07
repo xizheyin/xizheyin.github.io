@@ -7,11 +7,11 @@ date: 2026-12-07
 series: "生成式软件工程与 AI Coding 实践"
 series_order: 2
 tags: ["Context Engineering", "Spec Engineering", "CEGIS", "Test-Time Scaling", "Agent Skills"]
-description: "系列第二章：吸收南大《生成式软件工程》第 2、10 讲及三项实验，结合终端 Harness 与 SkillFuzz 实证研究，深入剖析多源上下文注意力竞争、三级规格分层、稳定/柔性契约治理、CEGIS 反例累加陷阱与算力换智力的搜索树设计。"
+description: "系列第二章：吸收南大《生成式软件工程》第 2、10 讲及三项实验，结合终端 Harness 工程经验，深入剖析多源上下文注意力竞争、三级规格分层、稳定/柔性契约治理、CEGIS 反例累加陷阱与算力换智力的搜索树设计。"
 summary: "长程编码任务中后期的崩溃，根源通常不在模型推理上限，而在上下文污染与隐式契约漂移。本章深入 Pr[token | context] 的注意力竞争现场，拆解三级规格投喂、唯一事实源、会话隔离与检查点协议，并剖析“番茄炒蛋（不放蒜版）”反例堆积陷阱与算力换智力的搜索树方法。"
 ---
 
-> **出处声明**：本章吸收并拓展南京大学蒋炎岩老师公开课[《生成式软件工程》（2026 秋）](https://jyywiki.cn/GSE/2026/)中 [第 2 讲：提示词与上下文工程](https://jyywiki.cn/GSE/2026/lect2.md)、[第 10 讲：软件的演化](https://jyywiki.cn/GSE/2026/lect10.md) 以及 [实验 1：会成长的个人助手](https://jyywiki.cn/GSE/2026/lab1.md)、[实验 2：Deeper Research](https://jyywiki.cn/GSE/2026/lab2.md)、[实验 3：蒸馏你自己](https://jyywiki.cn/GSE/2026/lab3.md) 的核心思想，同时融入笔者在终端编程助手 `deepseek-harness-rs` 与 Agent 可靠性测试项目 **SkillFuzz** 中的工程与实证发现。
+> **出处声明**：本章吸收并拓展南京大学蒋炎岩老师公开课[《生成式软件工程》（2026 秋）](https://jyywiki.cn/GSE/2026/)中 [第 2 讲：提示词与上下文工程](https://jyywiki.cn/GSE/2026/lect2.md)、[第 10 讲：软件的演化](https://jyywiki.cn/GSE/2026/lect10.md) 以及 [实验 1：会成长的个人助手](https://jyywiki.cn/GSE/2026/lab1.md)、[实验 2：Deeper Research](https://jyywiki.cn/GSE/2026/lab2.md)、[实验 3：蒸馏你自己](https://jyywiki.cn/GSE/2026/lab3.md) 的核心思想，同时融入笔者在终端编程助手 `deepseek-harness-rs` 与 Agent Skills 可靠性检验中的工程经验。
 
 几乎每位深度使用过 Coding Agent 的工程师都经历过这种转折：任务刚开始的前二十分钟顺风顺水，模型理解迅速、改码果断；但随着对话拉长到几十轮，Agent 突然开始“变笨”——它忘记了开篇明确强调的目录禁令，把刚刚修好的边界条件又改了回去，甚至自己发明出一套与现有系统格格不入的数据结构。
 
@@ -107,11 +107,11 @@ summary: "长程编码任务中后期的崩溃，根源通常不在模型推理�
 2. **记忆过度反应（Over-generalization）**：当用户在某次特定任务里严厉批评过 AI 的某个用词或某种做法，个人助手的记忆模块极易把这次带有隐含前提的局部纠正，夸张成无条件适用的全局铁律，反而在后续真正需要该做法的正常任务里造成严重干扰（[实验 3](https://jyywiki.cn/GSE/2026/lab3.md)）。
 3. **困死在错误的设计空间**：当一段代码因为状态划分错误而不断冒出边界 Bug 时，继续往提示词里加“注意处理空指针”“注意处理长度为 1”只是在旧泥潭里打补丁；真正需要的是跳出当前表示，重划数据结构或模块接口。
 
-### 2. 来自 SkillFuzz 的实证印证：当 Skill 本身成为缺陷源
+### 2. 当 Skill 本身成为缺陷源：脆弱的隐含环境假设
 
-这一课堂观察与我们在 **SkillFuzz**（[研究简介](/publications/)）中的系统实证形成了高度呼应。在 SkillFuzz 中，我们将社区里广泛使用的 80 个真实 Agent Skills 视为可测试的软件制品——从它们的自然语言指令、示例与辅助脚本中抽取关于目录结构、输入格式、工具链输出和执行顺序的**可证伪隐含假设**，定向构造每次仅违反单一假设的任务变体，并在 Docker 确定性验证环境下做“挂载 Skill vs 不挂 Skill”的配对运行与轨迹归因。
+把同样的视角投向社区里广泛流传的 Agent Skills，也能看到完全一致的过拟合机制：许多 Skill 在编写时默认绑定了特定的目录布局、输入格式、工具链版本或刚性的命令执行顺序，却没有把这些前提显式声明为适用边界。
 
-最终我们在 18 个真实 Skills 中确认了 **48 个由 Skill 自身诱发的严格缺陷**：在大量略微偏离常规假设的边缘场景下，不挂 Skill 的裸模型完全能根据终端实时报错灵活调整走通流程；而挂载了 Skill 的模型却被文档里写死的刻板步骤束缚住了手脚，硬着头皮执行错误命令直至失败。
+一旦把 Skill 视为可测试的软件制品，在偏离这些隐含假设的边缘场景下做“挂载 Skill vs 不挂 Skill”的对照验证，就会发现一个非常普遍的退化现象：不挂 Skill 的基础模型往往能根据终端实时报错灵活探测环境、调整路径走通流程；而挂载了刻板 Skill 的模型反而被文档里写死的步骤束缚住手脚，机械套用失效指令直至任务失败。
 
 这为我们编写团队 Skill 与上下文规范敲响了警钟：**Skill 应当沉淀“搜索策略、关键判据、安全红线与检查点”（[第 2 讲](https://jyywiki.cn/GSE/2026/lect2.md)），把机械重复动作下沉为确定性脚本，绝不要把脆弱的环境巧合硬编码成冗长的自然语言教条。**
 
@@ -140,4 +140,3 @@ summary: "长程编码任务中后期的崩溃，根源通常不在模型推理�
 
 - 蒋炎岩，《生成式软件工程》（2026 秋）：[第 2 讲：提示词与上下文工程](https://jyywiki.cn/GSE/2026/lect2.md) · [第 10 讲：软件的演化](https://jyywiki.cn/GSE/2026/lect10.md) · [实验 1：会成长的个人助手](https://jyywiki.cn/GSE/2026/lab1.md) · [实验 2：Deeper Research](https://jyywiki.cn/GSE/2026/lab2.md) · [实验 3：蒸馏你自己](https://jyywiki.cn/GSE/2026/lab3.md)
 - Armando Solar-Lezama, *Introduction to Program Synthesis* (Counterexample-Guided Inductive Synthesis, CEGIS).
-- Xizhe Yin et al., *SkillFuzz: Hypothesis-driven testing of real Agent Skills* ([项目简介](/publications/)).
