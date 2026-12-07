@@ -2,6 +2,7 @@
 layout: post
 title: "生成式软件工程与 AI Coding（二）：上下文与规格工程——注意力竞争、分层契约与算力搜索树"
 series_short: "上下文与规格工程：注意力竞争、分层契约与算力搜索树"
+title_en: "Context & Spec Engineering: Attention Competition, Layered Contracts, and Compute Search Trees"
 subtitle: "为什么长程任务失控的真凶往往不是模型不够聪明，而是上下文喂错了？"
 date: 2026-12-07
 series: "生成式软件工程与 AI Coding 实践"
@@ -9,6 +10,7 @@ series_order: 2
 tags: ["Context Engineering", "Spec Engineering", "CEGIS", "Test-Time Scaling", "Agent Skills"]
 description: "系列第二章：吸收南大《生成式软件工程》第 2、10 讲及三项实验，结合终端 Harness 工程经验，深入剖析多源上下文注意力竞争、三级规格分层、稳定/柔性契约治理、CEGIS 反例累加陷阱与算力换智力的搜索树设计。"
 summary: "长程编码任务中后期的崩溃，根源通常不在模型推理上限，而在上下文污染与隐式契约漂移。本章深入 Pr[token | context] 的注意力竞争现场，拆解三级规格投喂、唯一事实源、会话隔离与检查点协议，并剖析“番茄炒蛋（不放蒜版）”反例堆积陷阱与算力换智力的搜索树方法。"
+summary_en: "Long-horizon coding failures usually stem from context pollution and contract drift rather than raw model limits. Chapter 2 examines multi-source attention competition, three-tier specs, frozen vs. flexible contracts, the CEGIS counterexample-accumulation trap, and test-time compute search trees."
 ---
 
 > **出处声明**：本章吸收并拓展南京大学蒋炎岩老师公开课[《生成式软件工程》（2026 秋）](https://jyywiki.cn/GSE/2026/)中 [第 2 讲：提示词与上下文工程](https://jyywiki.cn/GSE/2026/lect2.md)、[第 10 讲：软件的演化](https://jyywiki.cn/GSE/2026/lect10.md) 以及 [实验 1：会成长的个人助手](https://jyywiki.cn/GSE/2026/lab1.md)、[实验 2：Deeper Research](https://jyywiki.cn/GSE/2026/lab2.md)、[实验 3：蒸馏你自己](https://jyywiki.cn/GSE/2026/lab3.md) 的核心思想，同时融入笔者在终端编程助手 `deepseek-harness-rs` 与 Agent Skills 可靠性检验中的工程经验。

@@ -2,6 +2,7 @@
 layout: post
 title: "生成式软件工程与 AI Coding（五）：验证门禁与分析工具——差分预言机、形式化证明与机制为王"
 series_short: "验证门禁与分析工具：差分预言机、形式化证明与机制为王"
+title_en: "Verification Gates & Analysis Tools: Differential Oracles, Formal Proofs, and Mechanism as King"
 subtitle: "AI 编码最大的危险从来不是“写不出来”，而是高产交付“看起来完全正确”的错误代码"
 date: 2026-12-07
 series: "生成式软件工程与 AI Coding 实践"
@@ -9,6 +10,7 @@ series_order: 5
 tags: ["Verification Gates", "Differential Testing", "Formal Verification", "Static Analysis", "CI/CD"]
 description: "系列第五章：吸收并拓展南大《生成式软件工程》第 8、11、12、13 讲，结合生产级逐事件差分回放、FRIES 与 Reaper 静态分析研究，深入剖析验证预言机硬度与 Agent 自治半径、可测试性架构、工期裁剪铁律、形式化证明边界及下一代软件分析工具设计哲学。"
 summary: "当代码排版、命名与注释不再能作为代码正确性的信号，人眼扫视 Diff 便成了最脆弱的防线。本章系统拆解工业界四大 Harness 验证闭环、可测试性架构与双向测试注册表、差分测试与 Fuzzing、高压工期裁剪铁律，并沿着形式化证明到非形式化验证的脉络阐明“LLM is Policy, Mechanism is King”。"
+summary_en: "When surface polish no longer correlates with correctness, visual diff skimming collapses. Chapter 5 examines industrial Harness feedback loops, testability architecture, Registry–Repository checks, event-by-event differential replay, deadline-triage rules, formal proofs, and ‘LLM is Policy, Mechanism is King.’"
 ---
 
 > **出处声明**：本章系统吸收并拓展南京大学蒋炎岩老师公开课[《生成式软件工程》（2026 秋）](https://jyywiki.cn/GSE/2026/)中 [第 8 讲：Agent Native 开发](https://jyywiki.cn/GSE/2026/lect8.md)、[第 11 讲：软件质量保障 (1)](https://jyywiki.cn/GSE/2026/lect11.md)、[第 12 讲：软件质量保障 (2)](https://jyywiki.cn/GSE/2026/lect12.md) 与 [第 13 讲：软件分析工具](https://jyywiki.cn/GSE/2026/lect13.md)，并结合笔者在生产级 Rust 低延迟系统逐事件回放验证、[FRIES（ISSTA 2024）](/publications/) 与 [Reaper](/publications/) 静态分析中的研究与工程经验。

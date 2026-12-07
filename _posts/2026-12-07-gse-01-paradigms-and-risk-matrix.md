@@ -2,6 +2,7 @@
 layout: post
 title: "生成式软件工程与 AI Coding（一）：范式破局、Intent–Spec–Impl 鸿沟与风险控制矩阵"
 series_short: "范式破局、Intent–Spec–Impl 鸿沟与风险控制矩阵"
+title_en: "Paradigm Shifts, the Intent–Spec–Impl Gap, and the Risk-Control Matrix"
 subtitle: "当生产代码的边际成本骤降，为什么“寻找单一最佳 AI 编程模式”是个伪命题？"
 date: 2026-12-07
 series: "生成式软件工程与 AI Coding 实践"
@@ -9,6 +10,7 @@ series_order: 1
 tags: ["Generative SE", "AI Coding", "Risk Matrix", "Design by Contract", "Spec Gap"]
 description: "系列第一章：吸收南大蒋炎岩《生成式软件工程》第 1、5 讲与 AI Coding 多维控制框架，剖析代码产能暴涨下的成本结构倒置、Intent–Spec–Impl 两道鸿沟、高风险短任务盲区与六种人机协作挡位的动态映射。"
 summary: "把 Vibe Coding、重型 Spec 或螺旋演进中的任何一种抬成普适答案都会在真实工程里碰壁。本章作为系列总论，从产能暴涨下的成本倒置算式与 Intent–Spec–Impl 鸿沟出发，重读软件危机、Royce 瀑布原文与 UML 规范第一性原理，建立按风险、契约刚性与生命周期动态分配控制粒度的决策矩阵。"
+summary_en: "Elevating Vibe Coding, heavy specs, or spiral evolution into a universal dogma fails in real engineering. Starting from cost inversion and the Intent–Spec–Impl gap, Chapter 1 revisits Royce’s 1970 paper and Design by Contract to build a six-gear human–AI control matrix matched to task risk and blast radius."
 ---
 
 > **系列导读与出处声明**：本系列共六章，将笔者在一线生产级 Rust 低延迟系统开发与 Agent 工具链构建中的 **AI Coding 多维控制粒度体系**，与南京大学计算机学院**蒋炎岩（Yanyan Jiang, jyy）**老师 2026 年秋季公开课[《生成式软件工程》（`jyywiki.cn/GSE/2026/`，CC BY-NC 4.0）](https://jyywiki.cn/GSE/2026/)的全部十五讲与三项实验深度合并、相互印证并横向拓展。本章主要吸收并延展课程 [第 1 讲：欢迎来到未来](https://jyywiki.cn/GSE/2026/lect1.md) 与 [第 5 讲：软件工程的来龙去脉](https://jyywiki.cn/GSE/2026/lect5.md)。

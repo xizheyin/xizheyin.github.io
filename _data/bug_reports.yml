@@ -4,43 +4,60 @@
   issue_url: https://github.com/servo/rust-url/issues/838
   bug_count: 1
   finding: Joining a URL could panic when processing file paths.
+  finding_zh: 处理文件路径拼接 URL 时可能触发 panic。
   outcome: 'Fixed in PR #839'
+  outcome_zh: '已在 PR #839 修复'
   outcome_url: https://github.com/servo/rust-url/pull/839
 - date: '2023-05-18'
   project: tui-rs
   issue_url: https://github.com/fdehau/tui-rs/issues/705
   bug_count: 1
   finding: An overflow in rectangle intersection could crash the terminal interface.
+  finding_zh: 矩形交集计算中的算术溢出可导致终端界面崩溃。
   outcome: The maintainer directed testing to the actively maintained fork, Ratatui.
+  outcome_zh: 维护者建议转向活跃维护的分支项目 Ratatui 进行测试。
 - date: '2023-05-25'
   project: unicode-segmentation
   issue_url: https://github.com/unicode-rs/unicode-segmentation/issues/121
   finding: A grapheme cursor could panic while locating the next character boundary.
+  finding_zh: 字素游标在定位下一个字符边界时可能触发 panic。
   bug_count: 5
   cases:
   - Cases 1–5 all concern the grapheme cursor’s next-boundary operation. Each example ends in a panic.
+  cases_zh:
+  - 用例 1–5 均涉及字素游标的下一边界查找操作，均会触发 panic。
   outcome: Closed by the reporter.
+  outcome_zh: 由报告者关闭。
 - date: '2023-06-12'
   project: rust-url
   issue_url: https://github.com/servo/rust-url/issues/841
   bug_count: 1
   finding: A URL parser assertion failed during fuzz testing.
+  finding_zh: 模糊测试触发 URL 解析器内部断言失败。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2023-06-12'
   project: Ratatui
   issue_url: https://github.com/ratatui/ratatui/issues/258
   finding: Rectangle arithmetic could overflow at coordinate limits.
+  finding_zh: 矩形几何运算在坐标极值边界处发生算术溢出。
   bug_count: 14
   cases:
   - 'Cases 1–6 cover calculating the intersection of two rectangles.'
   - 'Cases 7–10 cover testing whether two rectangles intersect.'
   - 'Cases 11–14 cover calculating the union of two rectangles.'
+  cases_zh:
+  - '用例 1–6：计算两个矩形的交集区域。'
+  - '用例 7–10：判断两个矩形是否相交。'
+  - '用例 11–14：计算两个矩形的并集区域。'
   outcome: 'Fixed in PR #543'
+  outcome_zh: '已在 PR #543 修复'
   outcome_url: https://github.com/ratatui/ratatui/pull/543
 - date: '2023-06-17'
   project: hifitime
   issue_url: https://github.com/nyx-space/hifitime/issues/244
   finding: Fuzzing found failures in time arithmetic, indexing, and text handling.
+  finding_zh: 模糊测试发现时间算术、下标索引与文本解析中的多处崩溃。
   bug_count: 15
   cases:
   - 'Five out-of-bounds errors (cases 1–4 and 15).'
@@ -48,254 +65,363 @@
   - 'Unwrapping an error result (case 8).'
   - 'Execution reached a branch marked unreachable (case 9).'
   - 'Five arithmetic overflows (cases 10–14).'
+  cases_zh:
+  - '5 处越界访问（用例 1–4、15）。'
+  - '3 处字符串编码切分错误（用例 5–7）。'
+  - '1 处对错误结果直接 unwrap（用例 8）。'
+  - '1 处执行流到达 unreachable 分支（用例 9）。'
+  - '5 处算术溢出（用例 10–14）。'
   outcome: Multiple fixes linked in the issue
+  outcome_zh: Issue 中已关联多项修复提交
 - date: '2023-06-19'
   project: hifitime
   issue_url: https://github.com/nyx-space/hifitime/issues/246
   finding: A second round of fuzzing found additional failures in the time library.
+  finding_zh: 第二轮模糊测试在该时间库中检出更多边界崩溃。
   bug_count: 15
   cases:
   - 'Thirteen indexing failures (cases 16–28).'
   - 'Subtraction overflow (case 29).'
   - 'A string operation split a character at an invalid byte boundary (case 30).'
+  cases_zh:
+  - '13 处下标索引越界（用例 16–28）。'
+  - '1 处减法算术溢出（用例 29）。'
+  - '1 处字符串在非法 UTF-8 字节边界切分（用例 30）。'
   outcome: Closed after parser fixes
+  outcome_zh: 解析器修复后关闭
   outcome_url: https://github.com/nyx-space/hifitime/pull/324
 - date: '2023-07-05'
   project: xi-editor
   issue_url: https://github.com/xi-editor/xi-editor/issues/1347
   finding: Fuzz testing found panics in the editor core.
+  finding_zh: 模糊测试在编辑器核心引擎中发现多处 panic。
   bug_count: 20
   cases:
   - 'Eighteen arithmetic overflows (cases 1, 3–8, and 10–20).'
   - 'An invalid slice range (case 2).'
   - 'An out-of-bounds index (case 9).'
+  cases_zh:
+  - '18 处算术溢出（用例 1、3–8 及 10–20）。'
+  - '1 处非法切片区间（用例 2）。'
+  - '1 处下标越界（用例 9）。'
   outcome: The maintainer reviewed the cases and noted that the project was no longer under active development.
+  outcome_zh: 维护者审阅了用例并说明项目已停止活跃开发。
 - date: '2023-07-23'
   project: tui-rs
   issue_url: https://github.com/fdehau/tui-rs/issues/710
   finding: Boundary values in terminal layout calculations produced overflow panics.
+  finding_zh: 终端布局计算在边界输入下触发算术溢出 panic。
   bug_count: 15
   cases:
   - One buffer-merge case (case 1).
   - Four rectangle-union cases (cases 2–5).
   - Six cases calculating rectangle intersections (cases 6–11).
   - Four cases testing whether rectangles intersect (cases 12–15).
+  cases_zh:
+  - 1 处缓冲区合并溢出（用例 1）。
+  - 4 处矩形并集计算溢出（用例 2–5）。
+  - 6 处矩形交集计算溢出（用例 6–11）。
+  - 4 处矩形相交判定溢出（用例 12–15）。
   outcome: Closed.
+  outcome_zh: 已关闭。
 - date: '2023-07-30'
   project: console
   issue_url: https://github.com/console-rs/console/issues/178
   finding: Terminal library panics found during fuzz testing.
+  finding_zh: 模糊测试检出终端处理库中的多处 panic。
   bug_count_label: Several reported bugs
+  bug_count_label_zh: 报告多处缺陷
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2024-09-12'
   project: Mega
   issue_url: https://github.com/gitmono-dev/mega/issues/595
   bug_count: 1
   finding: Memory usage kept growing during repository import.
+  finding_zh: 仓库导入过程中内存占用持续增长无法释放。
   outcome: Also observed by another contributor
+  outcome_zh: 其他贡献者亦复现确认
 - date: '2026-01-17'
   project: alloc-from-pool
   issue_url: https://github.com/iliabylich/alloc-from-pool/issues/1
   finding: Memory could remain accessible after the pool released it.
+  finding_zh: 对象池释放内存后外部句柄仍可继续访问该内存。
   bug_count: 2
   cases:
   - A pointer could outlive its pool allocation.
   - Reusing released storage could lead to a use-after-free.
+  cases_zh:
+  - 外部指针生命周期可长于底层对象池分配。
+  - 复用已释放槽位可触发释放后使用（Use-After-Free）。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-18'
   project: crt0stack
   issue_url: https://github.com/enarx/crt0stack/issues/14
   bug_count: 1
   finding: Index bounds in stack handling.
+  finding_zh: 栈结构处理中的下标边界违规。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-18'
   project: frunk_utils
   issue_url: https://github.com/davidspies/frunk_utils/issues/5
   bug_count: 1
   finding: A value may be freed twice.
+  finding_zh: 对象所有权处理不当可能导致二次释放（Double Free）。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-18'
   project: iTree
   issue_url: https://github.com/iShape-Rust/iTree/issues/2
   finding: The API exposed an operation whose safety depended on the caller.
+  finding_zh: 公开的 Safe API 暴露了依赖调用者保证边界的不安全操作。
   bug_count: 2
   cases:
   - Out-of-bounds lookup through the read-only index accessor.
   - Out-of-bounds lookup through the mutable index accessor.
+  cases_zh:
+  - 通过只读索引访问器可触发越界查找。
+  - 通过可变索引访问器可触发越界查找。
   outcome: Maintainer marked the API unsafe
+  outcome_zh: 维护者已将该 API 标记为 unsafe
 - date: '2026-01-19'
   project: MultiversX
   issue_url: https://github.com/multiversx/mx-sdk-rs/issues/2270
   bug_count: 1
   finding: A shared-reference API in the chain VM could expose an invalid reference.
+  finding_zh: 链上虚拟机 SDK 的共享引用 API 可能暴露失效引用。
   outcome: API removed in 0.65.0
+  outcome_zh: 已在 0.65.0 版本移除该不健全 API
 - date: '2026-01-19'
   project: pen
   issue_url: https://github.com/pen-lang/pen/issues/2708
   bug_count: 1
   finding: The foreign-function interface could read through a dangling pointer.
+  finding_zh: 外部函数接口（FFI）层可能解引用悬垂指针。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-19'
   project: pool
   issue_url: https://github.com/carllerche/pool/issues/12
   finding: Pool operations could access memory in ways the borrow rules forbid.
+  finding_zh: 对象池操作存在违反 Rust 借用排他性规则的内存访问。
   bug_count: 2
   cases:
   - A write through a checked-out pool entry violated borrowing rules.
   - A follow-up reported an invalid access during mutable iteration over pool entries.
+  cases_zh:
+  - 通过已检出条目执行写入违反借用别名规则。
+  - 对池中条目进行可变迭代时存在非法重叠访问。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-19'
   project: rust-blas
   issue_url: https://github.com/mikkyang/rust-blas/issues/27
   bug_count: 1
   finding: Bounds checking in the Rust bindings.
+  finding_zh: Rust 绑定层缺失切片边界检查。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-20'
   project: semilattice-database
   issue_url: https://github.com/OdenShirataki/semilattice-database/issues/1
   bug_count: 1
   finding: Index bounds in the database library.
+  finding_zh: 数据库索引操作缺失边界校验。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-20'
   project: substreams-rs
   issue_url: https://github.com/streamingfast/substreams-rs/issues/29
   bug_count: 1
   finding: Out-of-bounds access in the Rust library.
+  finding_zh: Rust 库内部存在内存越界访问。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-20'
   project: trk-io
   issue_url: https://github.com/imeka/trk-io/issues/24
   bug_count: 1
   finding: Array indexing could access memory outside its bounds.
+  finding_zh: 数组索引操作可能越界访问缓冲区外内存。
   outcome: 'Fixed in PR #25'
+  outcome_zh: '已在 PR #25 修复'
   outcome_url: https://github.com/imeka/trk-io/pull/25
 - date: '2026-01-20'
   project: ach
   issue_url: https://github.com/rise0chen/ach/issues/1
   bug_count: 1
   finding: A one-shot container could drop a stored value twice.
+  finding_zh: 一次性容器在特定路径下可能对内部元素重复析构两次。
   outcome: Fixed in commit 175753a
+  outcome_zh: 已在提交 175753a 修复
   outcome_url: https://github.com/rise0chen/ach/commit/175753a3c3aa6094096d301043515a1df7551ef1
 - date: '2026-01-20'
   project: alt-std
   issue_url: https://github.com/eloraiby/alt-std/issues/2
   finding: The report covers the ownership and validity of pointers.
+  finding_zh: 涉及裸指针所有权归属与空指针有效性缺陷。
   bug_count: 2
   cases:
   - A value could be freed twice.
   - A separate operation could use a null pointer.
+  cases_zh:
+  - 同一值可能被二次释放。
+  - 另一处操作可能解引用空指针。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-21'
   project: canal
   issue_url: https://github.com/crhino/canal/issues/1
   bug_count: 1
   finding: A possible memory leak.
+  finding_zh: 潜在内存泄漏缺陷。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-21'
   project: doubly
   issue_url: https://github.com/marchelzo/doubly/issues/3
   bug_count: 1
   finding: A list could yield overlapping mutable references to an element.
+  finding_zh: 双向链表公开接口可能对同一节点交出重叠的 `&mut` 可变引用。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-21'
   project: hassium-core
   issue_url: https://github.com/rustsec/advisory-db/issues/2598
   bug_count: 1
   finding: Memory alignment.
+  finding_zh: 跨类型指针转换未满足目标内存对齐要求。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-22'
   project: infisearch
   issue_url: https://github.com/ang-zeyu/infisearch/issues/13
   bug_count: 1
   finding: Index bounds in the search library.
+  finding_zh: 检索库中的下标越界访问隐患。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-22'
   project: npsd
   issue_url: https://github.com/vmolsa/npsd/issues/2
   bug_count: 1
   finding: Memory alignment.
+  finding_zh: 指针重解释违反目标类型内存对齐约束。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-22'
   project: pe-sign
   issue_url: https://github.com/0xlane/pe-sign/issues/6
   bug_count: 1
   finding: Memory alignment.
+  finding_zh: 缓冲区重解释违反内存对齐要求。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-22'
   project: qcow2-rs
   issue_url: https://github.com/ublk-org/qcow2-rs/issues/9
   bug_count: 1
   finding: A buffer conversion could take ownership of borrowed memory.
+  finding_zh: 缓冲区转换误将外部借用内存接管为拥有释放权的对象。
   outcome: Fixed in commit 57a11d4
+  outcome_zh: 已在提交 57a11d4 修复
   outcome_url: https://github.com/ublk-org/qcow2-rs/commit/57a11d4919178820d8cec4376807d63ffc200fd7
 - date: '2026-01-23'
   project: rcu-clean
   issue_url: https://github.com/droundy/rcu-clean/issues/6
   bug_count: 1
   finding: Pointer validity.
+  finding_zh: 指针有效性保障缺失。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-23'
   project: rebop
   issue_url: https://github.com/Armavica/rebop/issues/85
   bug_count: 1
   finding: The reaction builder accepted invalid species indices.
+  finding_zh: 反应构建器未拦截非法物种下标导致越界风险。
   outcome: 'Fixed in PR #86'
+  outcome_zh: '已在 PR #86 修复'
   outcome_url: https://github.com/Armavica/rebop/pull/86
 - date: '2026-01-23'
   project: rs-collections
   issue_url: https://github.com/NeoCogi/rs-collections/issues/1
   bug_count: 1
   finding: Releasing collection storage could free a value twice.
+  finding_zh: 集合释放底层存储时可能导致元素被二次释放。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-23'
   project: binpack-rust
   issue_url: https://github.com/Disservin/binpack-rust/issues/17
   bug_count: 1
   finding: Reported an out-of-bounds access.
+  finding_zh: 报告一处越界内存访问缺陷。
   outcome: Maintainer confirmed
+  outcome_zh: 维护者已确认
 - date: '2026-01-23'
   project: smart-contract-rs
   issue_url: https://github.com/perlin-network/smart-contract-rs/issues/12
   bug_count: 1
   finding: Bounds checking.
+  finding_zh: 缺失边界检查导致潜在越界访问。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-23'
   project: stack-rs
   issue_url: https://github.com/arcnmx/stack-rs/issues/6
   bug_count: 1
   finding: Ownership after moving a value.
+  finding_zh: 值移动后的所有权残留隐患。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-25'
   project: checked-rs
   issue_url: https://github.com/hoodiecollin/checked-rs/issues/2
   bug_count: 1
   finding: Pointer lifetime.
+  finding_zh: 指针与借用生命周期脱钩隐患。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-25'
   project: arrowdb
   issue_url: https://github.com/zhuchuanjing/arrowdb/issues/1
   finding: Byte and vector conversions could violate borrowing or alignment requirements.
+  finding_zh: 字节切片与 Vec 之间的转换违反借用规则与内存对齐要求。
   bug_count: 3
   cases:
   - 'A reference violated the borrowing rules (case 1).'
   - 'Converting bytes to a vector could use the wrong alignment (case 2).'
   - 'Converting a vector back into bytes could also use the wrong alignment (case 3).'
+  cases_zh:
+  - '构造引用违反借用规则（用例 1）。'
+  - '字节转 Vec 时不满足目标类型对齐要求（用例 2）。'
+  - 'Vec 转回字节时分配布局对齐不匹配（用例 3）。'
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-25'
   project: cfixed-string
   issue_url: https://github.com/emoon/cfixed-string/issues/1
   bug_count: 1
   finding: A fixed-length string could read uninitialized memory.
+  finding_zh: 定长字符串在未完全填充时可能读取未初始化内存。
   outcome: Fixed in 1.1.0
+  outcome_zh: 已在 1.1.0 版本修复
 - date: '2026-01-25'
   project: dynamic-list
   issue_url: https://github.com/ferranSanchezLlado/dynamic-list/issues/1
   bug_count: 1
   finding: Memory alignment in list operations.
+  finding_zh: 链表底层操作存在内存对齐违规。
   outcome: Open report
+  outcome_zh: Issue 开启中
 - date: '2026-01-25'
   project: ivy
   issue_url: https://github.com/ten3roberts/ivy/issues/12
   bug_count: 1
   finding: An image buffer could be released by a different allocator from the one that created it.
+  finding_zh: 图像缓冲区的申请与析构释放使用了不匹配的分配器接口。
   outcome: Open report
+  outcome_zh: Issue 开启中

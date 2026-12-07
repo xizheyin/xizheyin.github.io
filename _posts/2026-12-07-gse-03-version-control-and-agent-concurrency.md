@@ -2,6 +2,7 @@
 layout: post
 title: "生成式软件工程与 AI Coding（三）：版本控制与多 Agent 并发——可追踪性、变更身份与写偏斜"
 series_short: "版本控制与多 Agent 并发：可追踪性、变更身份与写偏斜"
+title_en: "Version Control & Multi-Agent Concurrency: Traceability, Change Identity, and Write Skew"
 subtitle: "当执行编码的开发者可以在分钟级并行复制，围绕人类单线程手速设计的版本管理需要重想哪些前提？"
 date: 2026-12-07
 series: "生成式软件工程与 AI Coding 实践"
@@ -9,6 +10,7 @@ series_order: 3
 tags: ["Version Control", "Git", "Jujutsu", "Concurrency Control", "Multi-Agent"]
 description: "系列第三章：吸收并拓展南大《生成式软件工程》第 3、4、10 讲，剖析制品可追踪性缺失、原子变更与历史二分、Jujutsu 的变更身份与一等公民冲突，以及多 Agent 并行协作下的 Worktree 边界、Write Skew 写偏斜悖论与变更代数。"
 summary: "AI 写得快，把代码改坏和制造并发语义冲突的速度同样快十倍。本章从文件目录树的可追踪性局限与原子变更纪律切入，解析从 Git 快照到 Jujutsu 变更身份（Change ID）的抽象跃迁，并深入推演多 Agent 并行开发中的写偏斜（Write Skew）异常与合并队列准入机制。"
+summary_en: "When coding agents replicate in parallel, single-threaded version-control assumptions break down. Chapter 3 covers artifact traceability, atomic commits, Jujutsu’s Change IDs and first-class conflicts, hidden git-worktree state leaks, Write Skew anomalies under conflict-free merges, and merge-queue admission."
 ---
 
 > **出处声明**：本章系统吸收并拓展南京大学蒋炎岩老师公开课[《生成式软件工程》（2026 秋）](https://jyywiki.cn/GSE/2026/)中 [第 3 讲：版本管理 (1)](https://jyywiki.cn/GSE/2026/lect3.md)、[第 4 讲：版本管理 (2)](https://jyywiki.cn/GSE/2026/lect4.md) 与 [第 10 讲：软件的演化](https://jyywiki.cn/GSE/2026/lect10.md) 的核心思想，结合多 Agent 并行工作流与数据库并发控制理论展开。

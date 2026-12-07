@@ -1,12 +1,15 @@
 ---
 layout: post
 title: "Safe Rust 的健全性边界：从 Reaper 静态分析与 RustSec 漏洞看 unsafe 封装陷阱"
+title_en: "The Soundness Boundary of Safe Rust: Unsafe Encapsulation Pitfalls Seen Through Reaper and RustSec Advisories"
 subtitle: "当编译器把证明义务移交给库作者，安全抽象是如何在所有权、生命周期与内存布局的交界处失效的"
 date: 2026-12-06
 topic: "Rust Soundness & Static Analysis"
+topic_zh: "Rust 健全性与静态分析"
 tags: ["Unsafe Rust", "Soundness", "MIR", "Abstract Interpretation", "RustSec"]
 description: "结合 Reaper 三域 MIR 静态分析与 83 个生态 crate 中的真实健全性漏洞，剖析 Safe Rust 抽象在所有权转移、生命周期解耦与内存布局假设上的常见失效机制。"
 summary: "公开的 Safe API 承诺无论调用者传入何种合法类型输入、以何种顺序调用或在何处触发析构，都不会产生未定义行为。本文结合 Reaper 的流敏感 MIR 三域抽象解释与我们在生态中披露的多起 RustSec 漏洞，拆解 unsafe 封装最常失守的三类边界。"
+summary_en: "A public safe API promises zero undefined behavior under arbitrary well-typed inputs, call sequences, and unwind paths. Combining Reaper’s flow-sensitive three-domain MIR static analysis with real-world RustSec advisories we disclosed, this essay dissects how unsafe abstractions fail across ownership transfer, lifetime decoupling, and memory layout."
 ---
 
 在讨论 Rust 的内存安全时，一个经常被简化的叙事是“只要不写 `unsafe`，程序就不会有内存安全漏洞”。这句话成立的前提，是底层标准库与第三方依赖库中所有的**安全抽象（Safe Abstraction）**都严格履行了健全性（Soundness）契约。

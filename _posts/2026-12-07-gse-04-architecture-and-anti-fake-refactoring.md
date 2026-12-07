@@ -2,6 +2,7 @@
 layout: post
 title: "生成式软件工程与 AI Coding（四）：架构演进与防假重构——开放解空间、事件溯源与 Harness 微内核"
 series_short: "架构演进与防假重构：开放解空间、事件溯源与 Harness 微内核"
+title_en: "Architectural Evolution & Anti-Fake Refactoring: Open Solution Spaces, Event Sourcing, and Harness Microkernels"
 subtitle: "好架构设计的不是单一答案，而是一片能容纳未来变化的解空间；而没有目标拓扑的重构，只会产出套壳的假解耦"
 date: 2026-12-07
 series: "生成式软件工程与 AI Coding 实践"
@@ -9,6 +10,7 @@ series_order: 4
 tags: ["Software Architecture", "Event Sourcing", "Harness Engineering", "Refactoring", "Rust"]
 description: "系列第四章：吸收并拓展南大《生成式软件工程》第 6、7、9、10 讲，结合生产级 Rust 量化低延迟系统开发与终端 Harness 经验，深入剖析开放解空间设计、事件溯源与计算投影、DeepSeek Harness 微内核架构、螺旋演进硬前提及 AI 假重构防治。"
 summary: "当代码生成变得廉价，架构作为撬动软件可维护性的最大杠杆反而更加凸显。本章串联从十行汉诺塔、两千行二维码编译器到五十万行教务系统与 Agent Harness 微内核的架构思想，阐明“单一事实源 + 计算派生”范式，并结合生产级 Rust 低延迟系统开发经验拆解如何防范 AI 的“假重构”。"
+summary_en: "Cheap code generation magnifies architectural leverage. Chapter 4 connects open solution spaces, Event Sourcing + derived projections, and Agent Harness microkernels, then draws on production low-latency Rust systems to prevent AI ‘fake refactoring’ where files split while cyclic coupling remains."
 ---
 
 > **出处声明**：本章吸收并拓展南京大学蒋炎岩老师公开课[《生成式软件工程》（2026 秋）](https://jyywiki.cn/GSE/2026/)中 [第 6 讲：需求和架构 (1)](https://jyywiki.cn/GSE/2026/lect6.md)、[第 7 讲：需求和架构 (2)](https://jyywiki.cn/GSE/2026/lect7.md)、[第 9 讲：DeepSeek Harness](https://jyywiki.cn/GSE/2026/lect9.md) 与 [第 10 讲：软件的演化](https://jyywiki.cn/GSE/2026/lect10.md)，并融入笔者在生产级 Rust 量化低延迟交易系统开发及自研 Rust 终端助手 [`deepseek-harness-rs`](/open-source/) 中的架构实践。

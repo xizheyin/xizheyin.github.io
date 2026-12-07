@@ -4,7 +4,42 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
-<title>{% if page.title %}{{ page.title }} &#8211; {% endif %}{{ site.title }}</title>
+<title>{% if page.title_zh %}{{ page.title_zh }} &#8211; 尹熙喆{% elsif page.title %}{{ page.title }} &#8211; {{ site.title }}{% else %}尹熙喆 (Xizhe Yin){% endif %}</title>
+<style>
+  html:not([data-lang="en"]) .lang-en { display: none !important; }
+  html[data-lang="en"] .lang-zh { display: none !important; }
+</style>
+<script>
+(function() {
+  var tZh = {% if page.title_zh %}"{{ page.title_zh | escape }} – 尹熙喆"{% elsif page.title %}"{{ page.title | escape }} – 尹熙喆"{% else %}"尹熙喆 (Xizhe Yin)"{% endif %};
+  var tEn = {% if page.title_en %}"{{ page.title_en | escape }} – {{ site.title }}"{% elsif page.title %}"{{ page.title | escape }} – {{ site.title }}"{% else %}"{{ site.title }}"{% endif %};
+  window.__setSiteLang = function(lang, syncUrl) {
+    lang = (lang === 'en') ? 'en' : 'zh';
+    try { localStorage.setItem('site_lang', lang); } catch (e) {}
+    var root = document.documentElement;
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    document.title = (lang === 'en') ? tEn : tZh;
+    if (syncUrl && window.history && window.history.replaceState) {
+      var u = new URL(window.location.href);
+      if (u.searchParams.has('lang')) {
+        u.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    }
+  };
+  window.__toggleSiteLang = function() {
+    var cur = document.documentElement.getAttribute('data-lang') || 'zh';
+    window.__setSiteLang(cur === 'en' ? 'zh' : 'en', true);
+  };
+  var p = null;
+  try { p = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+  var saved = null;
+  try { saved = localStorage.getItem('site_lang'); } catch (e) {}
+  var initial = (p === 'en' || p === 'zh') ? p : ((saved === 'en' || saved === 'zh') ? saved : 'zh');
+  window.__setSiteLang(initial, false);
+})();
+</script>
 {% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
 {% if page.tags %}<meta name="keywords" content="{{ page.tags | join: ', ' }}">{% endif %}
 {% if site.owner.twitter %}<!-- Twitter Card and Open Graph meta -->

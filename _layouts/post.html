@@ -22,9 +22,9 @@
     <div class="article-wrap" itemprop="articleBody">
       <header class="post-heading">
         <p class="post-kicker">
-          <a href="{{ '/blog/' | relative_url }}">&larr; All posts</a>
-          {% if page.series %} · <span>{{ page.series | escape }}（第 {{ page.series_order }} 章）</span>
-          {% elsif page.topic %} · <span>{{ page.topic | escape }}</span>{% endif %}
+          <a href="{{ '/blog/' | relative_url }}">&larr; <span class="lang-zh">返回博客列表</span><span class="lang-en">All posts</span></a>
+          {% if page.series %} · <span class="lang-zh">{{ page.series | escape }}（第 {{ page.series_order }} 章）</span><span class="lang-en">Generative SE &amp; AI Coding (Chapter {{ page.series_order }})</span>
+          {% elsif page.topic %} · <span class="lang-zh">{{ page.topic_zh | default: page.topic | escape }}</span><span class="lang-en">{{ page.topic | escape }}</span>{% endif %}
         </p>
         <h1 itemprop="headline">{{ page.title }}</h1>
         {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
@@ -81,7 +81,7 @@
       {% endif %}
 
       <footer class="post-footer-nav" role="contentinfo">
-        <p class="report-date">Published on <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time> by <a href="{{ '/' | relative_url }}">{{ site.owner.name }}</a> · <a href="{{ '/blog/' | relative_url }}">Back to Blog</a></p>
+        <p class="report-date"><span class="lang-zh">发布于 <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time> · 作者：<a href="{{ '/' | relative_url }}">尹熙喆</a> · <a href="{{ '/blog/' | relative_url }}">返回博客列表</a></span><span class="lang-en">Published on <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time> by <a href="{{ '/' | relative_url }}">{{ site.owner.name }}</a> · <a href="{{ '/blog/' | relative_url }}">Back to Blog</a></span></p>
       </footer>
     </div>
   </article>

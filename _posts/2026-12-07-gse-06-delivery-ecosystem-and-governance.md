@@ -2,6 +2,7 @@
 layout: post
 title: "生成式软件工程与 AI Coding（六）：交付运维、开源生态与团队治理——不停机演化、供应链信任与度量复盘"
 series_short: "交付运维、开源生态与团队治理：不停机演化、供应链信任与度量复盘"
+title_en: "Delivery, Open-Source Ecosystems & Team Governance: Zero-Downtime Evolution, Supply-Chain Trust, and Metrics"
 subtitle: "从“我电脑上能跑”到真实世界持续交付，以及当静态作品不再稀缺时我们靠什么证明工程价值"
 date: 2026-12-07
 series: "生成式软件工程与 AI Coding 实践"
@@ -9,6 +10,7 @@ series_order: 6
 tags: ["SRE", "Zero-Downtime Migration", "Supply Chain Security", "Engineering Governance", "AI Trajectory"]
 description: "系列第六章（收官篇）：吸收并拓展南大《生成式软件工程》第 14、15 讲，结合开源供应链安全与团队 AI 治理度量框架，深入剖析跨环境发布、不停机数据库迁移、生产尾延迟与 SRE、XZ 后门与传递依赖风险、团队治理成熟度及反模式总表。"
 summary: "系列收官篇：跨越从本地测试通过到真实用户持续使用的最后一公里。本章剖析跨平台制品分发、不停机在线 Schema 演进的新旧共存中间态、高并发尾延迟与 SRE 灰度回退，延伸探讨从 XZ Utils 投毒到 13.8 万个 Rust 下游仓库的供应链安全治理，并给出团队 AI Coding 治理成熟度、四项核心度量与反模式复盘总表。"
+summary_en: "Closing the series from ‘passes locally’ to continuous production operation: cross-platform artifact release, three-phase zero-downtime schema migration, tail-latency SRE, transitive supply-chain security, and an L1–L4 team governance maturity model with four core metrics and seven anti-patterns."
 ---
 
 > **出处声明**：本章吸收并拓展南京大学蒋炎岩老师公开课[《生成式软件工程》（2026 秋）](https://jyywiki.cn/GSE/2026/)中 [第 14 讲：软件发布与运维](https://jyywiki.cn/GSE/2026/lect14.md)、[第 15 讲：开源软件与生态](https://jyywiki.cn/GSE/2026/lect15.md) 与 [第 10 讲：软件的演化](https://jyywiki.cn/GSE/2026/lect10.md)，同时结合开源供应链安全治理经验与团队 AI 工程治理体系。文末附本系列全部参考讲义总索引。

@@ -10,6 +10,7 @@ owner:
   avatar: yxz.jpg
   email: xizheyin@smail.nju.edu.cn
   bio: Ph.D. student at Nanjing University. Rust compiler contributor and researcher in software security and analysis.
+  bio_zh: 南京大学软件工程博士生，Rust 官方编译器贡献者，关注程序分析、软件安全与低延迟系统。
   # Social networking links are used in author-bio sidebar. Update and remove as you like.
   # twitter: xxx
   # facebook: caihanlin2002
@@ -33,14 +34,19 @@ owner:
 # For external links add external: true
 links:
   - title: About
+    title_zh: 关于
     url: /
   - title: Open Source
+    title_zh: 开源贡献
     url: /open-source/
   - title: Vulnerabilities
+    title_zh: 漏洞报告
     url: /vulnerabilities/
   - title: Publications
+    title_zh: 论文与研究
     url: /publications/
   - title: Blog
+    title_zh: 技术博客
     url: /blog/
   # - title: Awards
   #   url: /awards/

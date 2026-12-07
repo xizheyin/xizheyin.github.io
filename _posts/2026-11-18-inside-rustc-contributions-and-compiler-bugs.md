@@ -1,12 +1,15 @@
 ---
 layout: post
 title: "从 rustc 贡献到编译器研究：修诊断与标准库 PR 及剖析 301 个编译器 Bug 的一线体会"
+title_en: "From rustc Contributions to Compiler Research: Lessons from 86 Merged PRs and 301 Rust-Specific Compiler Bugs"
 subtitle: "站在上游代码提交者与实证研究者的双重尺度上，重新理解 Rust 编译器的内部复杂度与可靠性边界"
 date: 2026-11-18
 topic: "Compiler Internals & Empirical Study"
+topic_zh: "编译器内部机制与实证研究"
 tags: ["rustc", "Compiler Bugs", "Diagnostics", "Macro Hygiene", "OOPSLA"]
 description: "结合向 rust-lang/rust 提交并合入的 86 个 PR（涵盖诊断参数隔离、宏卫生性、标准库 UB 检查）与 OOPSLA 2025 对 301 个 Rust 特有编译器缺陷的实证研究，剖析 rustc 的真实工程挑战与测试盲区。"
 summary: "日常开发中，人们习惯把 rustc 当作绝对正确的形式化裁判；但当你真正走进 rust-lang/rust 修改诊断框架、宏展开卫生性与标准库前置检查，并系统解剖 301 个 Rust 特有编译器缺陷后，会看到一个截然不同的工程现场。"
+summary_en: "Drawing on 86 merged PRs to rust-lang/rust (diagnostic argument isolation, macro hygiene, and standard-library UB checks) and our OOPSLA 2025 study of 301 Rust-specific compiler bugs, this essay examines where rustc’s invariants come under strain and why non-crash soundness bugs challenge existing fuzzers."
 ---
 
 在大多数 Rust 开发者的日常体验里，`rustc` 扮演着一个近乎全知的“形式化裁判”：代码通不过生命周期或 Trait 约束检查，说明程序写错了；一旦编译通过，似乎就可以高枕无忧。
