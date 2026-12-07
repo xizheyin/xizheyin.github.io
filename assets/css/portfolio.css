@@ -88,3 +88,145 @@ body.page {
 .page .report-cases summary { display: list-item; list-style: disclosure-closed inside; cursor: pointer; color: var(--accent); }
 .page .report-cases[open] summary { list-style-type: disclosure-open; }
 .page .report-cases ul { margin: .3rem 0 .5rem; padding-left: 1.5rem; }
+
+/* Blog index & technical essay typography */
+.page .blog-index-list { margin: 1.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.page .blog-index-item { list-style: none; padding: 1.35rem 0; border-bottom: 1px solid var(--rule); }
+.page .blog-index-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .75rem; margin-bottom: .3rem; }
+.page .blog-index-topic, .page .blog-index-tags { color: #53645d; font: .82rem/1.5 system-ui, -apple-system, sans-serif; }
+.page .blog-index-topic { color: var(--accent); font-weight: 600; }
+.page .article-wrap h2.blog-index-title,
+.page .article-wrap h3.blog-index-title { margin: 0 0 .42rem; padding: 0; border: 0; font: 600 1.24rem/1.38 Georgia, "Songti SC", "Noto Serif SC", serif; }
+.page .article-wrap .blog-index-title a { text-decoration: none; border-bottom: 0; color: var(--ink); }
+.page .article-wrap .blog-index-title a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+.page .blog-index-summary { margin: 0 0 .35rem; color: #2f3f42; line-height: 1.66; }
+.page .blog-index-tags { margin: 0; }
+.page .series-index-list { margin: 1rem 0 2rem; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.page .series-index-item { list-style: none; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+
+.post-page .series-box {
+  margin: 0 0 1.8rem;
+  padding: .85rem 1.1rem;
+  background: #f2f5f2;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  font: .88rem/1.55 system-ui, -apple-system, sans-serif;
+}
+.post-page .series-box-title { font-weight: 700; color: var(--ink); margin-bottom: .45rem; }
+.post-page .article-wrap ol.series-box-list { margin: 0; padding-left: 1.35rem; }
+.post-page .article-wrap ol.series-box-list li { margin: .24rem 0; color: #435550; }
+.post-page .article-wrap ol.series-box-list li.is-current { color: var(--ink); }
+.post-page .series-current-badge {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: .05rem .4rem;
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: #e3ece7;
+  border-radius: 3px;
+}
+.post-page .series-pager {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  font: .9rem/1.5 system-ui, -apple-system, sans-serif;
+}
+.post-page .series-pager-next { text-align: right; }
+.post-page .series-pager-label { display: block; font-size: .78rem; color: #53645d; margin-bottom: .15rem; }
+@media (max-width: 600px) {
+  .post-page .series-pager-next { text-align: left; }
+}
+
+.post-page .article-wrap {
+  font-family: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+  line-height: 1.8;
+  font-size: 1.02rem;
+}
+.post-page .post-heading { margin-bottom: 1.8rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); }
+.post-page .post-kicker { margin: 0 0 .75rem; font: 600 .84rem/1.5 system-ui, -apple-system, sans-serif; color: #53645d; }
+.post-page .post-kicker a { border-bottom: 0; text-decoration: none; }
+.post-page .post-kicker a:hover { text-decoration: underline; }
+.post-page .article-wrap h1 {
+  font: 600 clamp(1.65rem, 3.1vw, 2.25rem)/1.32 Georgia, "Songti SC", "Noto Serif SC", serif;
+  letter-spacing: -.01em;
+  margin: 0 0 .55rem;
+}
+.post-page .post-subtitle { margin: 0 0 .65rem; color: #3d4f52; font-size: 1.04rem; line-height: 1.6; }
+.post-page .post-byline { margin: 0; color: #53645d; font: .84rem/1.5 system-ui, -apple-system, sans-serif; }
+.post-page .article-wrap h2 {
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 650;
+  font-size: 1.38rem;
+  line-height: 1.4;
+  margin: 2.3rem 0 .85rem;
+  padding-top: 1.15rem;
+}
+.post-page .article-wrap h3 {
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 600;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  margin: 1.55rem 0 .5rem;
+}
+.post-page .article-wrap p { margin: 0 0 1rem; text-indent: 0; }
+.post-page .article-wrap ul, .post-page .article-wrap ol { margin: .4rem 0 1.1rem; padding-left: 1.45rem; }
+.post-page .article-wrap ul li { list-style-type: disc; margin: .35rem 0; }
+.post-page .article-wrap ol li { list-style-type: decimal; margin: .35rem 0; }
+.post-page .article-wrap blockquote {
+  margin: 1.15rem 0;
+  padding: .25rem 0 .25rem 1rem;
+  border-left: 3px solid var(--accent);
+  color: #3a4c4e;
+  font-style: normal;
+  background: #f3f6f3;
+  padding: .65rem 1rem;
+  border-radius: 0 4px 4px 0;
+}
+.post-page .article-wrap blockquote p:last-child { margin-bottom: 0; }
+.post-page .article-wrap :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: .85em;
+  background: #ecf1ed;
+  border: 1px solid #d5dfd9;
+  border-radius: 3px;
+  padding: .08em .34em;
+  margin: 0 .08em;
+  white-space: break-spaces;
+}
+.post-page .article-wrap div.highlighter-rouge,
+.post-page .article-wrap figure.highlight { margin: 1rem 0 1.3rem; }
+.post-page .article-wrap .highlight {
+  background: #f2f5f2;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  margin: 0;
+  overflow-x: auto;
+}
+.post-page .article-wrap .highlight pre,
+.post-page .article-wrap pre {
+  margin: 0;
+  padding: .9rem 1.05rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: .84rem;
+  line-height: 1.58;
+  white-space: pre;
+  overflow-x: auto;
+}
+.post-page .article-wrap pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  white-space: pre;
+}
+.post-page .post-footer-nav {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}

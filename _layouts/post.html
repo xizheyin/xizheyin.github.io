@@ -1,53 +1,105 @@
-<!-- Lastly modified by Hanlin CAI in 2023/04/26 -->
-<!-- It is not recommended to modify this code, unless you are a Pro-->
-
 <!doctype html>
-<html class="no-js" lang="en">
+<!--[if lt IE 7]><html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="zh-CN"> <![endif]-->
+<!--[if (IE 7)&!(IEMobile)]><html class="no-js lt-ie9 lt-ie8" lang="zh-CN"><![endif]-->
+<!--[if (IE 8)&!(IEMobile)]><html class="no-js lt-ie9" lang="zh-CN"><![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="{{ page.lang | default: 'zh-CN' }}"><!--<![endif]-->
 
 <head>
 {% include head.html %}
+
+<script src="https://cdn.counter.dev/script.js" data-id="4c8f7caa-2b55-46cd-a995-2c4633303773" data-utcoffset="8"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T5N5JY1E21"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-T5N5JY1E21');
+</script>
 </head>
 
-<body class="article" itemscope itemtype="http://schema.org/WebPage">
+<body class="page post-page" itemscope itemtype="http://schema.org/WebPage">
+
+{% include chrome-frame.html %}
 
 {% include navigation.html %}
-
-{% if page.image.feature %}<div class="image-wrap">
-  <img src="{{ site.url }}/images/{{ page.image.feature }}" alt="{{ page.title }} feature image" itemprop="primaryImageOfPage">
-</div>{% endif %}
 
 <div id="main" role="main" itemprop="mainContentOfPage" itemscope itemtype="http://schema.org/Blog">
   <div class="article-author-top">
     {% include author-bio.html %}
   </div>
   <article itemscope itemtype="http://schema.org/BlogPosting" itemprop="blogPost">
-    <div class="headline-wrap">
-      <h1 itemprop="headline">{{ page.title }}</h1>
-      <h2>{{ page.tagline }}</h2>
-    </div>
-    <div class="article-wrap" itemprop="text">
+    <div class="article-wrap" itemprop="articleBody">
+      <header class="post-heading">
+        <p class="post-kicker">
+          <a href="{{ '/blog/' | relative_url }}">&larr; All posts</a>
+          {% if page.series %} · <span>{{ page.series | escape }}（第 {{ page.series_order }} 章）</span>
+          {% elsif page.topic %} · <span>{{ page.topic | escape }}</span>{% endif %}
+        </p>
+        <h1 itemprop="headline">{{ page.title }}</h1>
+        {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
+        <p class="post-byline">
+          <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%Y-%m-%d" }}</time>
+          {% if page.modified %} · Updated <time datetime="{{ page.modified | date: '%Y-%m-%d' }}" itemprop="dateModified">{{ page.modified | date: "%Y-%m-%d" }}</time>{% endif %}
+          {% if page.tags and page.tags.size > 0 %} · {{ page.tags | join: " / " }}{% endif %}
+        </p>
+      </header>
+
+      {% if page.series %}
+      {% assign series_posts = site.posts | where: "series", page.series | sort: "series_order" %}
+      <nav class="series-box" aria-label="Series chapters">
+        <div class="series-box-title">系列目录 · {{ page.series | escape }}（共 {{ series_posts.size }} 章）</div>
+        <ol class="series-box-list">
+          {% for sp in series_posts %}
+          <li {% if sp.url == page.url %}class="is-current"{% endif %}>
+            {% if sp.url == page.url %}
+              <strong>{{ sp.series_short | default: sp.title | escape }}</strong> <span class="series-current-badge">当前阅读</span>
+            {% else %}
+              <a href="{{ sp.url | relative_url }}">{{ sp.series_short | default: sp.title | escape }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </nav>
+      {% endif %}
+
       {{ content }}
-      <hr />
-      <footer role="contentinfo">
-        <div class="article-author-bottom">
-          {% include author-bio.html %}
+
+      {% if page.series %}
+      {% assign prev_chapter = nil %}
+      {% assign next_chapter = nil %}
+      {% for sp in series_posts %}
+        {% assign prev_order = page.series_order | minus: 1 %}
+        {% assign next_order = page.series_order | plus: 1 %}
+        {% if sp.series_order == prev_order %}{% assign prev_chapter = sp %}{% endif %}
+        {% if sp.series_order == next_order %}{% assign next_chapter = sp %}{% endif %}
+      {% endfor %}
+      <nav class="series-pager" aria-label="Chapter navigation">
+        <div class="series-pager-prev">
+          {% if prev_chapter %}
+          <span class="series-pager-label">&larr; 上一章</span>
+          <a href="{{ prev_chapter.url | relative_url }}">第 {{ prev_chapter.series_order }} 章：{{ prev_chapter.series_short | default: prev_chapter.title | escape }}</a>
+          {% endif %}
         </div>
-        <p class="byline"><strong>{{ page.title }}</strong> was published on <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%Y年%m月%d日" }}</time>{% if page.modified %} and last modified on <time datetime="{{ page.modified | date: "%Y-%m-%d" }}" itemprop="dateModified">{{ page.modified | date: "%Y年%m月%d日" }}</time>{% endif %} by <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name"><a href="{{ site.url }}/about" title="About {{ site.owner.name }}" itemprop="url">{{ site.owner.name }}</a></span></span>.</p>
+        <div class="series-pager-next">
+          {% if next_chapter %}
+          <span class="series-pager-label">下一章 &rarr;</span>
+          <a href="{{ next_chapter.url | relative_url }}">第 {{ next_chapter.series_order }} 章：{{ next_chapter.series_short | default: next_chapter.title | escape }}</a>
+          {% endif %}
+        </div>
+      </nav>
+      {% endif %}
+
+      <footer class="post-footer-nav" role="contentinfo">
+        <p class="report-date">Published on <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time> by <a href="{{ '/' | relative_url }}">{{ site.owner.name }}</a> · <a href="{{ '/blog/' | relative_url }}">Back to Blog</a></p>
       </footer>
     </div>
   </article>
 </div>
 
 <div class="footer-wrap">
-  {% if site.related_posts.size %}<div class="related-articles">
-  <h4>You might also like <small class="pull-right"><a href="{{ site.url }}/blog">View all articles</a></small></h4>
-    <ul>
-    {% for post in site.related_posts limit:3 %}
-      <li><a href="{{ site.url }}{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a></li>
-    {% endfor %}
-    </ul>
-    <hr />
-  </div>{% endif %}
   <footer>
     {% include footer.html %}
   </footer>

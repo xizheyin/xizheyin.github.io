@@ -47,7 +47,7 @@
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
-{% if page.layout == 'page' %}<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">{% endif %}
+{% if page.layout == 'page' or page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">{% endif %}
 
 <!--[if (lt IE 9) & (!IEMobile)]>
 <link rel="stylesheet" href="/assets/css/ie.css">
